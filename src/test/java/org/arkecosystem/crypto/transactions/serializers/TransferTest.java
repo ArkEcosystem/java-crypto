@@ -2,7 +2,7 @@ package org.arkecosystem.crypto.transactions.serializers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.google.gson.internal.LinkedTreeMap;
+import java.util.Map;
 import org.arkecosystem.crypto.encoding.Hex;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
@@ -14,8 +14,7 @@ class TransferTest {
 
     @Test
     void passphrase() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
         Transaction transaction =
                 new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -26,7 +25,7 @@ class TransferTest {
 
     @Test
     void passphraseVendorField() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/transfer-with-vendor-field-sign");
         Transaction transaction =
                 new Deserializer(fixture.get("serialized").toString()).deserialize();
@@ -38,7 +37,7 @@ class TransferTest {
 
     @Test
     void secondPassphrase() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/transfer-with-vendor-field-secondSign");
         Transaction transaction =
                 new Deserializer(fixture.get("serialized").toString()).deserialize();
@@ -50,7 +49,7 @@ class TransferTest {
 
     @Test
     void secondPassphraseVendorField() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/transfer-with-vendor-field-secondSign");
         Transaction transaction =
                 new Deserializer(fixture.get("serialized").toString()).deserialize();

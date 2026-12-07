@@ -1,8 +1,8 @@
 package org.arkecosystem.crypto.identities;
 
 import org.arkecosystem.crypto.encoding.Hex;
-import org.bitcoinj.core.ECKey;
-import org.bitcoinj.core.Sha256Hash;
+import org.bitcoinj.base.Sha256Hash;
+import org.bitcoinj.crypto.ECKey;
 
 public class PrivateKey {
     public static ECKey fromPassphrase(String passphrase) {

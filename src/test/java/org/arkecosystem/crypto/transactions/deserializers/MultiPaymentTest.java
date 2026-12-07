@@ -2,8 +2,8 @@ package org.arkecosystem.crypto.transactions.deserializers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.google.gson.internal.LinkedTreeMap;
 import java.util.ArrayList;
+import java.util.Map;
 import org.arkecosystem.crypto.enums.TransactionTypeGroup;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
@@ -13,10 +13,10 @@ import org.junit.jupiter.api.Test;
 class MultiPaymentTest {
     @Test
     void passphrase() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/multi-payment-sign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -30,13 +30,12 @@ class MultiPaymentTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset = (LinkedTreeMap<String, Object>) data.get("asset");
+        Map<String, Object> asset = (Map<String, Object>) data.get("asset");
         ArrayList payments = ((ArrayList) asset.get("payments"));
         for (int i = 0; i < payments.size(); i++) {
             String recipientId =
-                    (String) ((LinkedTreeMap<String, Object>) payments.get(i)).get("recipientId");
-            String amount =
-                    ((String) ((LinkedTreeMap<String, Object>) payments.get(i)).get("amount"));
+                    (String) ((Map<String, Object>) payments.get(i)).get("recipientId");
+            String amount = ((String) ((Map<String, Object>) payments.get(i)).get("amount"));
             assertEquals(recipientId, actual.asset.multiPayment.payments.get(i).recipientId);
             assertEquals(Long.valueOf(amount), actual.asset.multiPayment.payments.get(i).amount);
         }
@@ -44,10 +43,10 @@ class MultiPaymentTest {
 
     @Test
     void passphraseVendorField() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/multi-payment-with-vendor-field-sign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -61,13 +60,12 @@ class MultiPaymentTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset = (LinkedTreeMap<String, Object>) data.get("asset");
+        Map<String, Object> asset = (Map<String, Object>) data.get("asset");
         ArrayList payments = ((ArrayList) asset.get("payments"));
         for (int i = 0; i < payments.size(); i++) {
             String recipientId =
-                    (String) ((LinkedTreeMap<String, Object>) payments.get(i)).get("recipientId");
-            String amount =
-                    ((String) ((LinkedTreeMap<String, Object>) payments.get(i)).get("amount"));
+                    (String) ((Map<String, Object>) payments.get(i)).get("recipientId");
+            String amount = ((String) ((Map<String, Object>) payments.get(i)).get("amount"));
             assertEquals(recipientId, actual.asset.multiPayment.payments.get(i).recipientId);
             assertEquals(Long.valueOf(amount), actual.asset.multiPayment.payments.get(i).amount);
         }
@@ -77,10 +75,10 @@ class MultiPaymentTest {
 
     @Test
     void secondPassphrase() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/multi-payment-secondSign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -94,13 +92,12 @@ class MultiPaymentTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset = (LinkedTreeMap<String, Object>) data.get("asset");
+        Map<String, Object> asset = (Map<String, Object>) data.get("asset");
         ArrayList payments = ((ArrayList) asset.get("payments"));
         for (int i = 0; i < payments.size(); i++) {
             String recipientId =
-                    (String) ((LinkedTreeMap<String, Object>) payments.get(i)).get("recipientId");
-            String amount =
-                    ((String) ((LinkedTreeMap<String, Object>) payments.get(i)).get("amount"));
+                    (String) ((Map<String, Object>) payments.get(i)).get("recipientId");
+            String amount = ((String) ((Map<String, Object>) payments.get(i)).get("amount"));
             assertEquals(recipientId, actual.asset.multiPayment.payments.get(i).recipientId);
             assertEquals(Long.valueOf(amount), actual.asset.multiPayment.payments.get(i).amount);
         }
@@ -110,11 +107,11 @@ class MultiPaymentTest {
 
     @Test
     void secondPassphraseVendorField() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load(
                         "transactions/v2-ecdsa/multi-payment-with-vendor-field-secondSign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -128,13 +125,12 @@ class MultiPaymentTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset = (LinkedTreeMap<String, Object>) data.get("asset");
+        Map<String, Object> asset = (Map<String, Object>) data.get("asset");
         ArrayList payments = ((ArrayList) asset.get("payments"));
         for (int i = 0; i < payments.size(); i++) {
             String recipientId =
-                    (String) ((LinkedTreeMap<String, Object>) payments.get(i)).get("recipientId");
-            String amount =
-                    ((String) ((LinkedTreeMap<String, Object>) payments.get(i)).get("amount"));
+                    (String) ((Map<String, Object>) payments.get(i)).get("recipientId");
+            String amount = ((String) ((Map<String, Object>) payments.get(i)).get("amount"));
             assertEquals(recipientId, actual.asset.multiPayment.payments.get(i).recipientId);
             assertEquals(Long.valueOf(amount), actual.asset.multiPayment.payments.get(i).amount);
         }

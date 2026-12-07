@@ -5,7 +5,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.gson.internal.LinkedTreeMap;
+import java.util.Map;
 import java.util.Arrays;
 import java.util.List;
 import org.arkecosystem.crypto.encoding.Hex;
@@ -58,7 +58,7 @@ public class FixtureSignVerificationTest {
         }
     )
     void checkEcdsa(String file) {
-        LinkedTreeMap<String, Object> fixture = FixtureLoader.load(file);
+        Map<String, Object> fixture = FixtureLoader.load(file);
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -112,7 +112,7 @@ public class FixtureSignVerificationTest {
         }
     )
     void checkSchnorrSignature(String file) {
-        LinkedTreeMap<String, Object> fixture = FixtureLoader.load(file);
+        Map<String, Object> fixture = FixtureLoader.load(file);
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -174,7 +174,7 @@ public class FixtureSignVerificationTest {
         }
     )
     void checkSigningAgainProducesSameSignature(String file) {
-        LinkedTreeMap<String, Object> fixture = FixtureLoader.load(file);
+        Map<String, Object> fixture = FixtureLoader.load(file);
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 

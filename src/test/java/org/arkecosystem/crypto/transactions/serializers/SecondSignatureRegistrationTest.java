@@ -2,7 +2,7 @@ package org.arkecosystem.crypto.transactions.serializers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.google.gson.internal.LinkedTreeMap;
+import java.util.Map;
 import org.arkecosystem.crypto.encoding.Hex;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
@@ -15,7 +15,7 @@ public class SecondSignatureRegistrationTest {
     @Test
     void passphrase() {
         // V2 tests
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/second-signature-registration");
 
         Transaction transaction =

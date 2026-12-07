@@ -1,7 +1,7 @@
 package org.arkecosystem.crypto;
 
 import java.math.BigInteger;
-import org.bitcoinj.core.Sha256Hash;
+import org.bitcoinj.base.Sha256Hash;
 
 /** Heavily inspired in https://github.com/miketwk/bip-schnorr-java/blob/master/Schnorr.java */
 public class Schnorr {

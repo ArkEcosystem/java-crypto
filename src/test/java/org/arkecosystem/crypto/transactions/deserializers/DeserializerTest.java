@@ -2,9 +2,9 @@ package org.arkecosystem.crypto.transactions.deserializers;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.google.gson.internal.LinkedTreeMap;
 import java.nio.ByteBuffer;
 import java.util.HashMap;
+import java.util.Map;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
 import org.arkecosystem.crypto.transactions.types.Transaction;
@@ -14,8 +14,7 @@ import org.junit.jupiter.api.Test;
 class DeserializerTest {
     @Test
     void checkNewTransactionType() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
 
         Deserializer deserializer = new Deserializer(fixture.get("serialized").toString());
         deserializer.setNewTransactionType(
@@ -51,8 +50,7 @@ class DeserializerTest {
 
     @Test
     void checkNewTransactionToCoreGroup() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
 
         Deserializer deserializer = new Deserializer(fixture.get("serialized").toString());
         deserializer.setNewTransactionType(

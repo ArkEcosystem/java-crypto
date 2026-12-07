@@ -1,7 +1,7 @@
 package org.arkecosystem.crypto.identities;
 
 import org.arkecosystem.crypto.encoding.Hex;
-import org.bitcoinj.core.ECKey;
+import org.bitcoinj.crypto.ECKey;
 import org.web3j.crypto.Hash;
 import org.web3j.crypto.Keys;
 

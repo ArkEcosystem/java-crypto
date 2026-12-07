@@ -12,7 +12,7 @@ import org.arkecosystem.crypto.identities.PublicKey;
 import org.arkecosystem.crypto.transactions.Serializer;
 import org.arkecosystem.crypto.utils.AbiDecoder;
 import org.arkecosystem.crypto.utils.TransactionUtils;
-import org.bitcoinj.core.ECKey;
+import org.bitcoinj.crypto.ECKey;
 import org.web3j.crypto.Hash;
 
 public abstract class AbstractTransaction {

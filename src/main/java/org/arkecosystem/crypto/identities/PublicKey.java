@@ -3,8 +3,8 @@ package org.arkecosystem.crypto.identities;
 import java.math.BigInteger;
 import java.util.Arrays;
 import org.arkecosystem.crypto.encoding.Hex;
-import org.bitcoinj.core.ECKey;
-import org.bitcoinj.core.Sha256Hash;
+import org.bitcoinj.base.Sha256Hash;
+import org.bitcoinj.crypto.ECKey;
 
 public class PublicKey {
     public static String fromPassphrase(String passphrase) {

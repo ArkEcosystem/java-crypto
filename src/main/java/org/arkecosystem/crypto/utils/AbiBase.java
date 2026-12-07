@@ -1,6 +1,5 @@
 package org.arkecosystem.crypto.utils;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -11,6 +10,8 @@ import java.util.regex.Pattern;
 import org.arkecosystem.crypto.enums.ContractAbiType;
 import org.web3j.crypto.Hash;
 import org.web3j.utils.Numeric;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 public abstract class AbiBase {
 
@@ -134,8 +135,13 @@ public abstract class AbiBase {
             }
         }
 
-        ObjectMapper mapper = new ObjectMapper();
-        Map<String, Object> decoded = mapper.readValue(stream, Map.class);
+        Map<String, Object> decoded;
+        try {
+            decoded = new ObjectMapper().readValue(stream, Map.class);
+        } catch (JacksonException e) {
+            // Jackson 3 exceptions are unchecked, keep the IOException contract
+            throw new IOException("Unable to parse ABI JSON: " + path, e);
+        }
 
         Object abi = decoded.get("abi");
         if (!(abi instanceof List)) {

@@ -87,6 +87,19 @@ class AbiBaseTest {
     }
 
     @Test
+    void load_throws_io_exception_when_json_is_malformed(
+            @org.junit.jupiter.api.io.TempDir Path tempDir) throws IOException {
+        Path file = tempDir.resolve("malformed.json");
+        Files.writeString(file, "{\"abi\":[");
+
+        IOException error =
+                assertThrows(
+                        IOException.class,
+                        () -> new AbiEncoder(ContractAbiType.CUSTOM, file.toString()));
+        assertEquals("Unable to parse ABI JSON: " + file, error.getMessage());
+    }
+
+    @Test
     void method_identifiers_throws_when_field_is_missing(
             @org.junit.jupiter.api.io.TempDir Path tempDir) throws IOException {
         Path file = tempDir.resolve("no-mi.json");

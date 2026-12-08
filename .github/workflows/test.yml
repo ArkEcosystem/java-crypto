@@ -82,3 +82,10 @@ jobs:
                 with:
                     token: ${{ secrets.CODECOV_TOKEN }}
                     files: build/reports/jacoco/test/jacocoTestReport.xml
+
+            # Same Java version properties as the Test step so its results are reused
+            -   name: Verify 100% Coverage
+                run: >-
+                    ./gradlew jacocoTestCoverageVerification
+                    -PtestJavaVersion=${{ matrix.java }}
+                    -Porg.gradle.java.installations.paths=${{ steps.test-java.outputs.path }}

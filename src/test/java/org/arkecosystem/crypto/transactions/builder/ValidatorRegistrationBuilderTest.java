@@ -35,4 +35,11 @@ public class ValidatorRegistrationBuilderTest extends AbstractTest {
         assertEquals(data.get("id"), builder.transaction.getId());
         assertTrue(builder.verify());
     }
+
+    @Test
+    public void it_should_set_the_value() {
+        ValidatorRegistrationBuilder builder = new ValidatorRegistrationBuilder().value("250");
+
+        assertEquals("250", builder.transaction.value);
+    }
 }

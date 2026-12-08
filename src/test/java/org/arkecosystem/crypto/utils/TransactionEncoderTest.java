@@ -1,6 +1,7 @@
 package org.arkecosystem.crypto.utils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigInteger;
@@ -104,5 +105,14 @@ public class TransactionEncoderTest {
         Map<String, Object> decoded =
                 new AbiDecoder(ContractAbiType.TOKEN).decodeFunctionData(payload);
         assertEquals("transfer", decoded.get("functionName"));
+    }
+
+    @Test
+    public void it_should_wrap_encoding_errors_with_the_function_and_abi() {
+        RuntimeException error =
+                assertThrows(RuntimeException.class, () -> TransactionEncoder.vote("0x1"));
+
+        assertEquals("Error encoding vote against CONSENSUS ABI", error.getMessage());
+        assertEquals("Invalid address: 0x1", error.getCause().getMessage());
     }
 }

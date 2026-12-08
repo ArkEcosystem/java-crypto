@@ -98,4 +98,18 @@ public class MultipaymentBuilderTest extends AbstractTest {
         assertEquals("", builder.transaction.data);
         assertEquals("0", builder.transaction.value);
     }
+
+    @Test
+    public void it_should_treat_a_missing_value_as_zero_when_paying() {
+        MultipaymentBuilder nullValue = new MultipaymentBuilder();
+        nullValue.transaction.value = null;
+        MultipaymentBuilder emptyValue = new MultipaymentBuilder();
+        emptyValue.transaction.value = "";
+
+        nullValue.pay("0x512F366D524157BcF734546eB29a6d687B762255", BigInteger.TEN);
+        emptyValue.pay("0x512F366D524157BcF734546eB29a6d687B762255", BigInteger.TEN);
+
+        assertEquals("10", nullValue.transaction.value);
+        assertEquals("10", emptyValue.transaction.value);
+    }
 }

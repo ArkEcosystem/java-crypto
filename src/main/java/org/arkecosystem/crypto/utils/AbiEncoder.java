@@ -40,15 +40,10 @@ public class AbiEncoder extends AbiBase {
         Map<String, Object> abiItem = (Map<String, Object>) result[0];
         String signature = (String) result[1];
 
-        String data;
         List<Map<String, Object>> inputs = (List<Map<String, Object>>) abiItem.get("inputs");
-        if (inputs != null && !inputs.isEmpty()) {
-            data = encodeAbiParameters(inputs, args);
-        } else {
-            data = null;
-        }
+        String data = inputs.isEmpty() ? "0x" : encodeAbiParameters(inputs, args);
 
-        return concatHex(Arrays.asList(signature, data != null ? data : "0x"));
+        return concatHex(Arrays.asList(signature, data));
     }
 
     private Object[] prepareEncodeFunctionData(Map<String, Object> params) throws Exception {
@@ -75,9 +70,6 @@ public class AbiEncoder extends AbiBase {
                         abi,
                         functionName,
                         (List<Object>) params.getOrDefault("args", new ArrayList<>()));
-        if (abiItem == null) {
-            throw new Exception("Function not found in ABI: " + functionName);
-        }
 
         String signature = toFunctionSelector(abiItem);
 
@@ -109,14 +101,7 @@ public class AbiEncoder extends AbiBase {
 
     private String encodeAbiParameters(List<Map<String, Object>> params, List<Object> values)
             throws Exception {
-        if (params.size() != values.size()) {
-            throw new Exception("Length of parameters and values do not match");
-        }
-
-        List<Map<String, Object>> preparedParams = prepareParams(params, values);
-        String data = encodeParams(preparedParams);
-
-        return data != null && !data.isEmpty() ? data : "0x";
+        return encodeParams(prepareParams(params, values));
     }
 
     private List<Map<String, Object>> prepareParams(
@@ -136,8 +121,7 @@ public class AbiEncoder extends AbiBase {
         if (arrayComponents != null) {
             String lengthStr = arrayComponents[0];
             String innerType = arrayComponents[1];
-            Integer length =
-                    lengthStr != null && !lengthStr.isEmpty() ? Integer.parseInt(lengthStr) : null;
+            Integer length = !lengthStr.isEmpty() ? Integer.parseInt(lengthStr) : null;
             Map<String, Object> innerParam = new HashMap<>();
             innerParam.put("name", param.get("name"));
             innerParam.put("type", innerType);
@@ -188,16 +172,16 @@ public class AbiEncoder extends AbiBase {
             preparedParams.add(preparedParam);
         }
 
-        if (dynamic || dynamicChild) {
+        if (dynamic) {
+            String lengthHex = String.format("%064x", valueList.size());
             String data = encodeParams(preparedParams);
-            if (dynamic) {
-                String lengthHex = String.format("%064x", valueList.size());
-                return Map.of("dynamic", true, "encoded", "0x" + lengthHex + data.substring(2));
-            }
-            if (dynamicChild) {
-                return Map.of("dynamic", true, "encoded", data);
-            }
+            return Map.of("dynamic", true, "encoded", "0x" + lengthHex + data.substring(2));
         }
+
+        if (dynamicChild) {
+            return Map.of("dynamic", true, "encoded", encodeParams(preparedParams));
+        }
+
         StringBuilder encoded = new StringBuilder();
         for (Map<String, Object> p : preparedParams) {
             encoded.append(stripHexPrefix((String) p.get("encoded")));

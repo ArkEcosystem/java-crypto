@@ -6,7 +6,10 @@ import org.arkecosystem.crypto.configuration.Network;
 import org.arkecosystem.crypto.encoding.Base58;
 import org.bitcoinj.base.Sha256Hash;
 
-public class WIF {
+public final class WIF {
+
+    private WIF() {}
+
     public static String fromPassphrase(String passphrase) throws IOException {
         byte[] secret = Sha256Hash.hash(passphrase.getBytes());
 

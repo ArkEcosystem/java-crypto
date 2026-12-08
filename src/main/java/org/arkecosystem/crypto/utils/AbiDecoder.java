@@ -87,7 +87,7 @@ public class AbiDecoder extends AbiBase {
 
     private List<Object> decodeAbiParameters(List<Map<String, Object>> params, String data)
             throws Exception {
-        if ((data == null || data.isEmpty()) && !params.isEmpty()) {
+        if (data.isEmpty() && !params.isEmpty()) {
             throw new Exception("No data to decode");
         }
 
@@ -115,8 +115,7 @@ public class AbiDecoder extends AbiBase {
             String baseType = arrayComponents[1];
             param.put("type", baseType);
 
-            Integer length =
-                    lengthStr != null && !lengthStr.isEmpty() ? Integer.parseInt(lengthStr) : null;
+            Integer length = !lengthStr.isEmpty() ? Integer.parseInt(lengthStr) : null;
 
             return decodeArray(bytes, offset, param, length);
         }

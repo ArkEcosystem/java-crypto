@@ -5,7 +5,9 @@ import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RlpEncoder {
+public final class RlpEncoder {
+
+    private RlpEncoder() {}
 
     public static byte[] encode(Object input) {
         if (input instanceof byte[]) {
@@ -109,7 +111,7 @@ public class RlpEncoder {
     }
 
     private static byte[] hexToBytes(String hex) {
-        if (hex == null || hex.isEmpty()) {
+        if (hex.isEmpty()) {
             return new byte[0];
         }
         if (hex.length() % 2 != 0) {

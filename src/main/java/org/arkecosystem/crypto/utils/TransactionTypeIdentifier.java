@@ -1,15 +1,19 @@
 package org.arkecosystem.crypto.utils;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.HashMap;
 import java.util.Map;
 import org.arkecosystem.crypto.enums.ContractAbiType;
 import org.web3j.utils.Numeric;
 
-public class TransactionTypeIdentifier {
+public final class TransactionTypeIdentifier {
 
     private static final String TRANSFER_SIGNATURE = "";
 
     private static Map<String, String> signatures;
+
+    private TransactionTypeIdentifier() {}
 
     public static boolean isTransfer(String data) {
         return TRANSFER_SIGNATURE.equals(data);
@@ -53,7 +57,7 @@ public class TransactionTypeIdentifier {
     }
 
     private static boolean startsWithSignature(String data, String signature) {
-        if (data == null || signature == null) {
+        if (data == null) {
             return false;
         }
         return Numeric.cleanHexPrefix(data).toLowerCase().startsWith(signature.toLowerCase());
@@ -64,29 +68,31 @@ public class TransactionTypeIdentifier {
             return signatures;
         }
 
+        Map<String, String> consensusMethods = methodIdentifiers(ContractAbiType.CONSENSUS, null);
+        Map<String, String> multipaymentMethods =
+                methodIdentifiers(ContractAbiType.MULTIPAYMENT, null);
+        Map<String, String> usernamesMethods = methodIdentifiers(ContractAbiType.USERNAMES, null);
+
+        Map<String, String> map = new HashMap<>();
+        map.put("multiPayment", multipaymentMethods.get("pay(address[],uint256[])"));
+        map.put("registerUsername", usernamesMethods.get("registerUsername(string)"));
+        map.put("resignUsername", usernamesMethods.get("resignUsername()"));
+        map.put("registerValidator", consensusMethods.get("registerValidator(bytes,bytes)"));
+        map.put("resignValidator", consensusMethods.get("resignValidator()"));
+        map.put("vote", consensusMethods.get("vote(address)"));
+        map.put("unvote", consensusMethods.get("unvote()"));
+        map.put("updateValidator", consensusMethods.get("updateValidator(bytes,bytes)"));
+        map.put("transfer", "transfer");
+
+        signatures = map;
+        return signatures;
+    }
+
+    static Map<String, String> methodIdentifiers(ContractAbiType type, String path) {
         try {
-            Map<String, String> consensusMethods =
-                    AbiBase.methodIdentifiers(ContractAbiType.CONSENSUS);
-            Map<String, String> multipaymentMethods =
-                    AbiBase.methodIdentifiers(ContractAbiType.MULTIPAYMENT);
-            Map<String, String> usernamesMethods =
-                    AbiBase.methodIdentifiers(ContractAbiType.USERNAMES);
-
-            Map<String, String> map = new HashMap<>();
-            map.put("multiPayment", multipaymentMethods.get("pay(address[],uint256[])"));
-            map.put("registerUsername", usernamesMethods.get("registerUsername(string)"));
-            map.put("resignUsername", usernamesMethods.get("resignUsername()"));
-            map.put("registerValidator", consensusMethods.get("registerValidator(bytes,bytes)"));
-            map.put("resignValidator", consensusMethods.get("resignValidator()"));
-            map.put("vote", consensusMethods.get("vote(address)"));
-            map.put("unvote", consensusMethods.get("unvote()"));
-            map.put("updateValidator", consensusMethods.get("updateValidator(bytes,bytes)"));
-            map.put("transfer", "transfer");
-
-            signatures = map;
-            return signatures;
-        } catch (Exception e) {
-            throw new RuntimeException("Unable to load method identifiers", e);
+            return AbiBase.methodIdentifiers(type, path);
+        } catch (IOException e) {
+            throw new UncheckedIOException("Unable to load method identifiers", e);
         }
     }
 

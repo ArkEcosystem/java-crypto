@@ -3,7 +3,9 @@ package org.arkecosystem.crypto.identities;
 import org.arkecosystem.crypto.encoding.Hex;
 import supranational.blst.P1_Affine;
 
-public class BlsPublicKey {
+public final class BlsPublicKey {
+
+    private BlsPublicKey() {}
 
     public static boolean validate(String publicKeyHex) {
         try {

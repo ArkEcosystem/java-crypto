@@ -2,6 +2,7 @@ package org.arkecosystem.crypto.transactions;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -93,11 +94,12 @@ public class Deserializer {
     }
 
     private void deserializeVendorField() {
-        int vendorFieldLength = this.buffer.get();
+        // Unsigned, vendor fields can be up to 255 bytes
+        int vendorFieldLength = this.buffer.get() & 0xFF;
         if (vendorFieldLength > 0) {
             byte[] vendorField = new byte[vendorFieldLength];
             this.buffer.get(vendorField);
-            transaction.vendorField = new String(vendorField);
+            transaction.vendorField = new String(vendorField, StandardCharsets.UTF_8);
         }
     }
 

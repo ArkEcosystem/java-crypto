@@ -114,16 +114,15 @@ public class Deserializer {
     }
 
     private void deserializeEcdsa() {
-        if (buffer.remaining() != 0) {
-            int signatureLength = currentSignatureLength();
-            byte[] signatureBuffer = new byte[signatureLength];
-            this.buffer.get(signatureBuffer);
-            this.transaction.signature = Hex.encode(signatureBuffer);
-        }
+        // Only reached when detectSchnorr() is false, which needs at least one byte left
+        int signatureLength = currentSignatureLength();
+        byte[] signatureBuffer = new byte[signatureLength];
+        this.buffer.get(signatureBuffer);
+        this.transaction.signature = Hex.encode(signatureBuffer);
 
         if (buffer.remaining() != 0) {
-            int signatureLength = currentSignatureLength();
-            byte[] signatureBuffer = new byte[signatureLength];
+            signatureLength = currentSignatureLength();
+            signatureBuffer = new byte[signatureLength];
             this.buffer.get(signatureBuffer);
             this.transaction.secondSignature = Hex.encode(signatureBuffer);
         }

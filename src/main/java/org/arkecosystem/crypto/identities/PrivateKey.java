@@ -4,7 +4,10 @@ import org.arkecosystem.crypto.encoding.Hex;
 import org.bitcoinj.base.Sha256Hash;
 import org.bitcoinj.crypto.ECKey;
 
-public class PrivateKey {
+public final class PrivateKey {
+
+    private PrivateKey() {}
+
     public static ECKey fromPassphrase(String passphrase) {
         byte[] sha256 = Sha256Hash.hash(passphrase.getBytes());
 

@@ -150,6 +150,16 @@ class AbiEncoderTest {
     }
 
     @Test
+    void it_should_encode_a_non_ascii_string_by_its_utf8_byte_length() throws Exception {
+        // 5 characters but 6 UTF-8 bytes
+        String name = "h\u00e9llo";
+
+        assertEquals(
+                call("setName(string)", word("20") + word("6") + padRight("68c3a96c6c6f")),
+                typesEncoder.encodeFunctionCall("setName", args(name)));
+    }
+
+    @Test
     void it_should_encode_fixed_size_bytes() throws Exception {
         String value = "0x" + "ab".repeat(32);
 
@@ -174,10 +184,11 @@ class AbiEncoderTest {
         entry.put("account", ADDRESS);
         entry.put("amount", 1);
 
-        String encoded = typesEncoder.encodeFunctionCall("setStaticTuple", args(entry));
-
         assertEquals(
-                word("512f366d524157bcf734546eb29a6d687b762255") + word("1"), parameters(encoded));
+                call(
+                        "setStaticTuple((address,uint256))",
+                        word("512f366d524157bcf734546eb29a6d687b762255") + word("1")),
+                typesEncoder.encodeFunctionCall("setStaticTuple", args(entry)));
     }
 
     @Test
@@ -186,11 +197,27 @@ class AbiEncoderTest {
         entry.put("name", "ark");
         entry.put("amount", 1);
 
-        String encoded = typesEncoder.encodeFunctionCall("setDynamicTuple", args(entry));
+        assertEquals(
+                call(
+                        "setDynamicTuple((string,uint256))",
+                        word("20") + word("40") + word("1") + word("3") + padRight("61726b")),
+                typesEncoder.encodeFunctionCall("setDynamicTuple", args(entry)));
+    }
+
+    @Test
+    void it_should_encode_an_array_of_tuples() throws Exception {
+        Map<String, Object> entry = new HashMap<>();
+        entry.put("account", ADDRESS);
+        entry.put("amount", 7);
 
         assertEquals(
-                word("20") + word("40") + word("1") + word("3") + padRight("61726b"),
-                parameters(encoded));
+                call(
+                        "setEntries((address,uint256)[])",
+                        word("20")
+                                + word("1")
+                                + word("512f366d524157bcf734546eb29a6d687b762255")
+                                + word("7")),
+                typesEncoder.encodeFunctionCall("setEntries", args(Arrays.asList(entry))));
     }
 
     @Test
@@ -276,11 +303,6 @@ class AbiEncoderTest {
 
     private static String call(String signature, String data) {
         return "0x" + Hash.sha3String(signature).substring(2, 10) + data;
-    }
-
-    // Skips "0x" and the 4-byte selector
-    private static String parameters(String encoded) {
-        return encoded.substring(10);
     }
 
     private static String word(String hex) {

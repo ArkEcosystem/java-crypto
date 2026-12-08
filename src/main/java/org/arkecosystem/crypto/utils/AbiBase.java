@@ -80,9 +80,23 @@ public abstract class AbiBase {
         List<Map<String, Object>> inputs = (List<Map<String, Object>>) abiItem.get("inputs");
         List<String> types = new ArrayList<>();
         for (Map<String, Object> input : inputs) {
-            types.add((String) input.get("type"));
+            types.add(canonicalType(input));
         }
         return name + "(" + String.join(",", types) + ")";
+    }
+
+    // Tuples are written as their component types, e.g. "tuple[]" becomes "(address,uint256)[]"
+    private static String canonicalType(Map<String, Object> param) {
+        String type = (String) param.get("type");
+        if (!type.startsWith("tuple")) {
+            return type;
+        }
+
+        List<String> types = new ArrayList<>();
+        for (Map<String, Object> component : (List<Map<String, Object>>) param.get("components")) {
+            types.add(canonicalType(component));
+        }
+        return "(" + String.join(",", types) + ")" + type.substring("tuple".length());
     }
 
     protected String toFunctionSelector(Map<String, Object> abiItem) {

@@ -2,6 +2,7 @@ package org.arkecosystem.crypto.utils;
 
 import java.io.IOException;
 import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import org.arkecosystem.crypto.enums.ContractAbiType;
 import org.web3j.utils.Numeric;
@@ -91,58 +92,143 @@ public class AbiDecoder extends AbiBase {
             throw new Exception("No data to decode");
         }
 
-        byte[] bytes = Numeric.hexStringToByteArray(data);
-        int cursor = 0;
+        return decodeSequence(Numeric.hexStringToByteArray(data), 0, params);
+    }
 
+    // Decodes consecutive values (function arguments, tuple components or array elements)
+    // whose encoding starts at `start`. Dynamic values are stored as an offset from `start`.
+    private static List<Object> decodeSequence(
+            byte[] bytes, int start, List<Map<String, Object>> params) throws Exception {
         List<Object> values = new ArrayList<>();
+        int cursor = start;
         for (Map<String, Object> param : params) {
-            Object[] result = decodeParameter(bytes, cursor, param);
-            Object value = result[0];
-            int consumed = (int) result[1];
-            cursor += consumed;
-            values.add(value);
+            if (isDynamic(param)) {
+                int dataOffset = start + readUInt(bytes, cursor).intValue();
+                values.add(decodeValue(bytes, dataOffset, param));
+                cursor += 32;
+            } else {
+                values.add(decodeValue(bytes, cursor, param));
+                cursor += staticSize(param);
+            }
         }
 
         return values;
     }
 
-    private static Object[] decodeParameter(byte[] bytes, int offset, Map<String, Object> param)
+    // Decodes a single value whose encoding starts at `offset`
+    private static Object decodeValue(byte[] bytes, int offset, Map<String, Object> param)
             throws Exception {
         String type = (String) param.get("type");
         String[] arrayComponents = getArrayComponents(type);
         if (arrayComponents != null) {
-            String lengthStr = arrayComponents[0];
-            String baseType = arrayComponents[1];
-            param.put("type", baseType);
+            Map<String, Object> element = withType(param, arrayComponents[1]);
+            if (arrayComponents[0].isEmpty()) {
+                BigInteger length = readUInt(bytes, offset);
+                // Every element takes at least one 32-byte word, so a longer array is malformed
+                if (length.compareTo(BigInteger.valueOf((bytes.length - offset - 32) / 32)) > 0) {
+                    throw new Exception("Array length exceeds the data: " + length);
+                }
 
-            Integer length = !lengthStr.isEmpty() ? Integer.parseInt(lengthStr) : null;
+                return decodeSequence(
+                        bytes, offset + 32, Collections.nCopies(length.intValue(), element));
+            }
 
-            return decodeArray(bytes, offset, param, length);
+            int length = Integer.parseInt(arrayComponents[0]);
+            return decodeSequence(bytes, offset, Collections.nCopies(length, element));
         }
 
         switch (type) {
             case "address":
-                return decodeAddress(bytes, offset);
+                return decodeAddress(bytes, offset)[0];
             case "bool":
-                return decodeBool(bytes, offset);
+                return decodeBool(bytes, offset)[0];
             case "string":
-                return decodeString(bytes, offset);
+                return new String(readDynamic(bytes, offset), StandardCharsets.UTF_8);
             case "bytes":
-                return decodeDynamicBytes(bytes, offset);
+                return "0x" + Numeric.toHexStringNoPrefix(readDynamic(bytes, offset));
+            case "tuple":
+                return decodeTupleValues(bytes, offset, param);
             default:
                 if (type.matches("^bytes(\\d+)$")) {
                     int size = Integer.parseInt(type.substring(5));
-                    return decodeFixedBytes(bytes, offset, size);
+                    return decodeFixedBytes(bytes, offset, size)[0];
                 } else if (type.matches("^(u?int)(\\d+)$")) {
                     boolean signed = type.startsWith("int");
                     int bits = Integer.parseInt(type.replaceAll("\\D", ""));
-                    return decodeNumber(bytes, offset, bits, signed);
-                } else if ("tuple".equals(type)) {
-                    return decodeTuple(bytes, offset, param);
+                    return decodeNumber(bytes, offset, bits, signed)[0];
                 } else {
                     throw new Exception("Unsupported type: " + type);
                 }
         }
+    }
+
+    private static Map<String, Object> decodeTupleValues(
+            byte[] bytes, int offset, Map<String, Object> param) throws Exception {
+        List<Map<String, Object>> components = (List<Map<String, Object>>) param.get("components");
+        List<Object> decoded = decodeSequence(bytes, offset, components);
+
+        Map<String, Object> values = new LinkedHashMap<>();
+        for (int i = 0; i < components.size(); i++) {
+            values.put((String) components.get(i).getOrDefault("name", ""), decoded.get(i));
+        }
+
+        return values;
+    }
+
+    // Dynamic values are strings, bytes, dynamic-size arrays and anything containing one
+    private static boolean isDynamic(Map<String, Object> param) {
+        String type = (String) param.get("type");
+        String[] arrayComponents = getArrayComponents(type);
+        if (arrayComponents != null) {
+            return arrayComponents[0].isEmpty() || isDynamic(withType(param, arrayComponents[1]));
+        }
+
+        if ("string".equals(type) || "bytes".equals(type)) {
+            return true;
+        }
+
+        if ("tuple".equals(type)) {
+            for (Map<String, Object> component :
+                    (List<Map<String, Object>>) param.get("components")) {
+                if (isDynamic(component)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    // Number of bytes a static value takes up inline
+    private static int staticSize(Map<String, Object> param) {
+        String type = (String) param.get("type");
+        String[] arrayComponents = getArrayComponents(type);
+        if (arrayComponents != null) {
+            return Integer.parseInt(arrayComponents[0])
+                    * staticSize(withType(param, arrayComponents[1]));
+        }
+
+        if ("tuple".equals(type)) {
+            int size = 0;
+            for (Map<String, Object> component :
+                    (List<Map<String, Object>>) param.get("components")) {
+                size += staticSize(component);
+            }
+            return size;
+        }
+
+        return 32;
+    }
+
+    private static Map<String, Object> withType(Map<String, Object> param, String type) {
+        Map<String, Object> copy = new HashMap<>(param);
+        copy.put("type", type);
+        return copy;
+    }
+
+    private static byte[] readDynamic(byte[] bytes, int offset) {
+        int length = readUInt(bytes, offset).intValue();
+        return Arrays.copyOfRange(bytes, offset + 32, offset + 32 + length);
     }
 
     public static Object[] decodeAddress(byte[] bytes, int offset) {
@@ -173,18 +259,14 @@ public class AbiDecoder extends AbiBase {
 
     public static Object[] decodeString(byte[] bytes, int offset) {
         int dataOffset = readUInt(bytes, offset).intValue();
-        int length = readUInt(bytes, dataOffset).intValue();
-        byte[] stringData = Arrays.copyOfRange(bytes, dataOffset + 32, dataOffset + 32 + length);
-        String value = new String(stringData);
+        String value = new String(readDynamic(bytes, dataOffset), StandardCharsets.UTF_8);
 
         return new Object[] {value, 32};
     }
 
     public static Object[] decodeDynamicBytes(byte[] bytes, int offset) {
         int dataOffset = readUInt(bytes, offset).intValue();
-        int length = readUInt(bytes, dataOffset).intValue();
-        byte[] bytesData = Arrays.copyOfRange(bytes, dataOffset + 32, dataOffset + 32 + length);
-        String value = "0x" + Numeric.toHexStringNoPrefix(bytesData);
+        String value = "0x" + Numeric.toHexStringNoPrefix(readDynamic(bytes, dataOffset));
 
         return new Object[] {value, 32};
     }
@@ -198,49 +280,22 @@ public class AbiDecoder extends AbiBase {
 
     public static Object[] decodeArray(
             byte[] bytes, int offset, Map<String, Object> param, Integer length) throws Exception {
-        String baseType = (String) param.get("type");
-        Map<String, Object> elementType = new HashMap<>(param);
-        elementType.put("type", baseType);
-
-        int arrayLength;
-        int cursor;
         if (length == null) {
             int arrayOffset = readUInt(bytes, offset).intValue();
-            arrayLength = readUInt(bytes, arrayOffset).intValue();
-            cursor = arrayOffset + 32;
-        } else {
-            arrayLength = length;
-            cursor = offset;
+            int arrayLength = readUInt(bytes, arrayOffset).intValue();
+            List<Object> values =
+                    decodeSequence(
+                            bytes, arrayOffset + 32, Collections.nCopies(arrayLength, param));
+            return new Object[] {values, 32};
         }
 
-        List<Object> values = new ArrayList<>();
-        for (int i = 0; i < arrayLength; i++) {
-            Object[] result = decodeParameter(bytes, cursor, elementType);
-            Object value = result[0];
-            int consumed = (int) result[1];
-            cursor += consumed;
-            values.add(value);
-        }
-
+        List<Object> values = decodeSequence(bytes, offset, Collections.nCopies(length, param));
         return new Object[] {values, 32};
     }
 
     public static Object[] decodeTuple(byte[] bytes, int offset, Map<String, Object> param)
             throws Exception {
-        List<Map<String, Object>> components = (List<Map<String, Object>>) param.get("components");
-        Map<String, Object> values = new LinkedHashMap<>();
-        int cursor = offset;
-
-        for (Map<String, Object> component : components) {
-            Object[] result = decodeParameter(bytes, cursor, component);
-            Object value = result[0];
-            int consumed = (int) result[1];
-            cursor += consumed;
-            String name = (String) component.getOrDefault("name", "");
-            values.put(name, value);
-        }
-
-        return new Object[] {values, 32};
+        return new Object[] {decodeTupleValues(bytes, offset, param), 32};
     }
 
     public static BigInteger readUInt(byte[] bytes, int offset) {

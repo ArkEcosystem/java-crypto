@@ -35,6 +35,41 @@
         },
         {"type": "function", "name": "setFixedNumbers", "inputs": [{"name": "values", "type": "uint256[2]"}]},
         {"type": "function", "name": "setFixedNames", "inputs": [{"name": "names", "type": "string[2]"}]},
+        {"type": "function", "name": "setNames", "inputs": [{"name": "names", "type": "string[]"}]},
+        {
+            "type": "function",
+            "name": "setEntries",
+            "inputs": [
+                {
+                    "name": "entries",
+                    "type": "tuple[]",
+                    "components": [
+                        {"name": "account", "type": "address"},
+                        {"name": "amount", "type": "uint256"}
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "function",
+            "name": "setFixedNumbersAndFlag",
+            "inputs": [{"name": "values", "type": "uint256[2]"}, {"name": "flag", "type": "bool"}]
+        },
+        {
+            "type": "function",
+            "name": "setStaticTupleAndFlag",
+            "inputs": [
+                {
+                    "name": "entry",
+                    "type": "tuple",
+                    "components": [
+                        {"name": "account", "type": "address"},
+                        {"name": "amount", "type": "uint256"}
+                    ]
+                },
+                {"name": "flag", "type": "bool"}
+            ]
+        },
         {"type": "function", "name": "setUnsupported", "inputs": [{"name": "value", "type": "fixed128x18"}]}
     ]
 }

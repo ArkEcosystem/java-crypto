@@ -2,6 +2,7 @@ package org.arkecosystem.crypto.utils;
 
 import java.io.IOException;
 import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import org.arkecosystem.crypto.enums.ContractAbiType;
 import org.web3j.utils.Numeric;
@@ -122,8 +123,7 @@ public class AbiEncoder extends AbiBase {
             String lengthStr = arrayComponents[0];
             String innerType = arrayComponents[1];
             Integer length = !lengthStr.isEmpty() ? Integer.parseInt(lengthStr) : null;
-            Map<String, Object> innerParam = new HashMap<>();
-            innerParam.put("name", param.get("name"));
+            Map<String, Object> innerParam = new HashMap<>(param);
             innerParam.put("type", innerType);
 
             return encodeArray(value, length, innerParam);
@@ -290,10 +290,11 @@ public class AbiEncoder extends AbiBase {
     }
 
     private Map<String, Object> encodeString(String value) {
-        String hexValue = Numeric.toHexStringNoPrefix(value.getBytes());
-        String lengthHex = String.format("%064x", value.length());
+        byte[] bytes = value.getBytes(StandardCharsets.UTF_8);
+        String hexValue = Numeric.toHexStringNoPrefix(bytes);
+        String lengthHex = String.format("%064x", bytes.length);
         String valuePadded = hexValue;
-        int padding = (32 - (value.length() % 32)) % 32;
+        int padding = (32 - (bytes.length % 32)) % 32;
         if (padding > 0) {
             valuePadded = valuePadded + "00".repeat(padding);
         }

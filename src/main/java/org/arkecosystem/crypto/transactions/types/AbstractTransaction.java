@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.arkecosystem.crypto.encoding.Hex;
+import org.arkecosystem.crypto.enums.ContractAbiType;
 import org.arkecosystem.crypto.identities.Address;
 import org.arkecosystem.crypto.identities.PrivateKey;
 import org.arkecosystem.crypto.identities.PublicKey;
@@ -219,19 +220,21 @@ public abstract class AbstractTransaction {
     }
 
     public List<Object> decodePayload(Map<String, Object> data) {
+        return decodePayload(data, ContractAbiType.CONSENSUS);
+    }
+
+    protected List<Object> decodePayload(Map<String, Object> data, ContractAbiType type) {
         if (data == null || !data.containsKey("data")) return null;
 
         String payload = (String) data.get("data");
         if (payload == null || payload.isEmpty()) return null;
 
         try {
-            AbiDecoder abiDecoder = new AbiDecoder();
+            AbiDecoder abiDecoder = new AbiDecoder(type);
             Map<String, Object> decodedData = abiDecoder.decodeFunctionData(payload);
             return (List<Object>) decodedData.get("args");
         } catch (Exception e) {
-            e.printStackTrace();
+            return null;
         }
-
-        return null;
     }
 }

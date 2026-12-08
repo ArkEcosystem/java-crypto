@@ -74,6 +74,26 @@ jacocoTestReport {
     }
 }
 
+jacocoTestCoverageVerification {
+    dependsOn test
+
+    violationRules {
+        rule {
+            ['INSTRUCTION', 'BRANCH', 'LINE', 'METHOD', 'CLASS'].each { metric ->
+                limit {
+                    counter = metric
+                    value = 'COVEREDRATIO'
+                    minimum = 1.0
+                }
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn 'jacocoTestCoverageVerification'
+}
+
 spotless {
     java {
         target 'src/**/*.java'

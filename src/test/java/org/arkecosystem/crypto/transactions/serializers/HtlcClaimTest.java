@@ -2,7 +2,7 @@ package org.arkecosystem.crypto.transactions.serializers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.google.gson.internal.LinkedTreeMap;
+import java.util.Map;
 import org.arkecosystem.crypto.encoding.Hex;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
@@ -13,8 +13,7 @@ import org.junit.jupiter.api.Test;
 public class HtlcClaimTest {
     @Test
     void passphrase() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/htlc-claim-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/htlc-claim-sign");
         Transaction transaction =
                 new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -25,7 +24,7 @@ public class HtlcClaimTest {
 
     @Test
     void secondPassphrase() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/htlc-claim-secondSign");
         Transaction transaction =
                 new Deserializer(fixture.get("serialized").toString()).deserialize();

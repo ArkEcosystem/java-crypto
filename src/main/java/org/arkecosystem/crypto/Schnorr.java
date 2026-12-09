@@ -1,10 +1,10 @@
 package org.arkecosystem.crypto;
 
 import java.math.BigInteger;
-import org.bitcoinj.core.Sha256Hash;
+import org.bitcoinj.base.Sha256Hash;
 
 /** Heavily inspired in https://github.com/miketwk/bip-schnorr-java/blob/master/Schnorr.java */
-public class Schnorr {
+public final class Schnorr {
     public static final BigInteger p =
             new BigInteger("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F", 16);
     public static final BigInteger n =
@@ -19,6 +19,8 @@ public class Schnorr {
 
     private static final char[] hexArray = "0123456789ABCDEF".toCharArray();
 
+    private Schnorr() {}
+
     public static BigInteger[] addPoint(BigInteger[] p1, BigInteger[] p2) {
         if (p1 == null || p1.length != 2) return p2;
 
@@ -27,7 +29,7 @@ public class Schnorr {
         if (p1[0].compareTo(p2[0]) == 0 && p1[1].compareTo(p2[1]) != 0) return null;
 
         BigInteger lam;
-        if (p1[0].compareTo(p2[0]) == 0 && p1[1].compareTo(p2[1]) == 0)
+        if (p1[0].compareTo(p2[0]) == 0)
             lam =
                     (THREE.multiply(p1[0])
                                     .multiply(p1[0])
@@ -35,8 +37,7 @@ public class Schnorr {
                             .mod(p);
         else
             lam =
-                    (p2[1]
-                                    .subtract(p1[1])
+                    (p2[1].subtract(p1[1])
                                     .multiply(p2[0].subtract(p1[0]).modPow(p.subtract(TWO), p)))
                             .mod(p);
 
@@ -113,9 +114,7 @@ public class Schnorr {
         System.arraycopy(to32BytesData(seckey), 0, resultData, 0, 32);
         System.arraycopy(msg, 0, resultData, 32, msg.length);
 
-        BigInteger k0 = toBigInteger(Sha256Hash.hash(resultData)).mod(n);
-        if (BigInteger.ZERO.compareTo(k0) == 0)
-            throw new RuntimeException("Failure. This happens only with negligible probability.");
+        BigInteger k0 = requireNonZeroNonce(toBigInteger(Sha256Hash.hash(resultData)).mod(n));
 
         BigInteger[] R = multiplyPoint(G, k0);
 
@@ -133,6 +132,15 @@ public class Schnorr {
         System.arraycopy(to32BytesData(e.multiply(seckey).add(k).mod(n)), 0, finalData, 32, 32);
 
         return finalData;
+    }
+
+    // A zero nonce needs a SHA-256 output that is a multiple of n, so it cannot be hit through
+    // schnorrSign and is checked on its own
+    static BigInteger requireNonZeroNonce(BigInteger k0) {
+        if (BigInteger.ZERO.compareTo(k0) == 0)
+            throw new RuntimeException("Failure. This happens only with negligible probability.");
+
+        return k0;
     }
 
     public static boolean schnorrVerify(byte[] msg, byte[] pubkey, byte[] sig) {

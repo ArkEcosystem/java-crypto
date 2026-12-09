@@ -5,7 +5,10 @@ import org.bitcoinj.crypto.ECKey;
 import org.web3j.crypto.Hash;
 import org.web3j.crypto.Keys;
 
-public class Address {
+public final class Address {
+
+    private Address() {}
+
     public static String fromPassphrase(String passphrase) {
         ECKey privateKey = PrivateKey.fromPassphrase(passphrase);
         return fromPrivateKey(privateKey);

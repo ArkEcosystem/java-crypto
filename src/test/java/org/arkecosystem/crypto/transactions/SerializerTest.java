@@ -79,4 +79,13 @@ public class SerializerTest extends AbstractTest {
 
         assertEquals(fixture.get("serialized"), serializedHex);
     }
+
+    @Test
+    public void it_should_get_the_same_bytes_as_serializing_the_transaction() throws Exception {
+        Transfer transaction =
+                new Transfer((Map<String, Object>) loadFixture("transfer").get("data"));
+
+        assertArrayEquals(transaction.serialize(false), Serializer.getBytes(transaction, false));
+        assertArrayEquals(transaction.serialize(true), Serializer.getBytes(transaction, true));
+    }
 }

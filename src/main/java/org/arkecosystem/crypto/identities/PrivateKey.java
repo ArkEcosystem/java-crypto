@@ -8,7 +8,10 @@ import org.arkecosystem.crypto.encoding.Hex;
 import org.bitcoinj.base.Sha256Hash;
 import org.bitcoinj.crypto.ECKey;
 
-public class PrivateKey {
+public final class PrivateKey {
+
+    private PrivateKey() {}
+
     public static ECKey fromPassphrase(String passphrase) {
         byte[] sha256 = Sha256Hash.hash(passphrase.getBytes());
 
@@ -42,19 +45,9 @@ public class PrivateKey {
     }
 
     public static byte[] sign(byte[] message, ECKey privateKey) {
-        ECKey.ECDSASignature signature = privateKey.sign(Sha256Hash.wrap(message));
-
-        int recId = -1;
-        for (int i = 0; i < 4; i++) {
-            ECKey k = ECKey.recoverFromSignature(i, signature, Sha256Hash.wrap(message), true);
-            if (k != null && k.getPubKeyPoint().equals(privateKey.getPubKeyPoint())) {
-                recId = i;
-                break;
-            }
-        }
-        if (recId == -1) {
-            throw new RuntimeException("Could not find recId");
-        }
+        Sha256Hash hash = Sha256Hash.wrap(message);
+        ECKey.ECDSASignature signature = privateKey.sign(hash);
+        byte recId = privateKey.findRecoveryId(hash, signature);
 
         byte[] rBytes = bigIntegerToBytes(signature.r, 32);
         byte[] sBytes = bigIntegerToBytes(signature.s, 32);
@@ -62,7 +55,7 @@ public class PrivateKey {
         byte[] signatureWithRecId = new byte[65];
         System.arraycopy(rBytes, 0, signatureWithRecId, 0, 32);
         System.arraycopy(sBytes, 0, signatureWithRecId, 32, 32);
-        signatureWithRecId[64] = (byte) recId;
+        signatureWithRecId[64] = recId;
 
         return signatureWithRecId;
     }

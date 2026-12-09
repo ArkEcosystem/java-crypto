@@ -9,7 +9,9 @@ import org.arkecosystem.crypto.configuration.Network;
 import org.arkecosystem.crypto.encoding.Hex;
 import org.web3j.crypto.Hash;
 
-public class TransactionUtils {
+public final class TransactionUtils {
+
+    private TransactionUtils() {}
 
     public static byte[] toBuffer(Map<String, Object> transaction, boolean skipSignature) {
         return toBuffer(transaction, skipSignature, false);
@@ -20,10 +22,7 @@ public class TransactionUtils {
             boolean skipSignature,
             boolean skipLegacySecondSignature) {
         String toHex = parseHexFromStr((String) transaction.get("recipientAddress"));
-        if (toHex.length() % 2 != 0) {
-            toHex = "0" + toHex;
-        }
-        byte[] toBytes = hexToBytes(toHex.toLowerCase());
+        byte[] toBytes = hexToBytes(toHex);
 
         List<Object> fields = new ArrayList<>();
         fields.add(RlpEncoder.toBeArray(new BigInteger(transaction.get("nonce").toString())));
@@ -32,16 +31,9 @@ public class TransactionUtils {
         fields.add(toBytes);
         fields.add(RlpEncoder.toBeArray(new BigInteger(transaction.get("value").toString())));
 
-        String dataHex =
-                transaction.get("data") != null
-                        ? parseHexFromStr((String) transaction.get("data"))
-                        : "";
-        byte[] data = dataHex.isEmpty() ? new byte[0] : hexToBytes(dataHex);
-        fields.add(data);
+        fields.add(hexToBytes(parseHexFromStr((String) transaction.get("data"))));
 
-        if (!skipSignature
-                && transaction.containsKey("signature")
-                && transaction.get("signature") != null) {
+        if (!skipSignature && transaction.get("signature") != null) {
             byte[] signatureBytes = Hex.decode((String) transaction.get("signature"));
             byte[] r = Arrays.copyOfRange(signatureBytes, 0, 32);
             byte[] s = Arrays.copyOfRange(signatureBytes, 32, 64);
@@ -90,9 +82,6 @@ public class TransactionUtils {
     }
 
     private static byte[] hexToBytes(String hex) {
-        if (hex == null || hex.isEmpty()) {
-            return new byte[0];
-        }
         if (hex.length() % 2 != 0) {
             hex = "0" + hex;
         }

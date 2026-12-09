@@ -129,4 +129,14 @@ public class UsernameRegistrationBuilderTest extends AbstractTest {
                 IllegalArgumentException.class,
                 () -> new UsernameRegistrationBuilder().username("al__ice"));
     }
+
+    @Test
+    public void it_should_reject_a_null_username() {
+        IllegalArgumentException thrown =
+                assertThrows(
+                        IllegalArgumentException.class,
+                        () -> new UsernameRegistrationBuilder().username(null));
+
+        assertTrue(thrown.getMessage().contains("Got 0 characters"));
+    }
 }

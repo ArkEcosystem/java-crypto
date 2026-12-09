@@ -2,10 +2,14 @@ package org.arkecosystem.crypto.transactions;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import org.arkecosystem.crypto.AbstractTest;
+import org.arkecosystem.crypto.configuration.Network;
 import org.arkecosystem.crypto.encoding.Hex;
 import org.arkecosystem.crypto.transactions.types.*;
+import org.arkecosystem.crypto.utils.RlpEncoder;
 import org.junit.jupiter.api.Test;
 
 public class DeserializerTest extends AbstractTest {
@@ -125,5 +129,84 @@ public class DeserializerTest extends AbstractTest {
             default:
                 return null;
         }
+    }
+
+    @Test
+    public void it_should_deserialize_a_validator_update_signed_with_a_passphrase()
+            throws Exception {
+        Map<String, Object> fixture = loadFixture("validator-update");
+
+        AbstractTransaction transaction = assertTransaction(fixture);
+
+        assertTrue(transaction instanceof ValidatorUpdate);
+    }
+
+    @Test
+    public void it_should_deserialize_a_contract_call_without_a_recipient_or_data() {
+        EvmCall evmCall = new EvmCall();
+        evmCall.nonce = 1;
+        evmCall.gasPrice = 5_000_000_000L;
+        evmCall.gasLimit = 21_000;
+        evmCall.sign(this.passphrase);
+
+        AbstractTransaction transaction =
+                new Deserializer(Hex.encode(evmCall.serialize())).deserialize();
+
+        assertTrue(transaction instanceof EvmCall);
+        assertEquals("", transaction.recipientAddress);
+        assertEquals("", transaction.data);
+        assertTrue(transaction.verify());
+    }
+
+    @Test
+    public void it_should_deserialize_a_transaction_without_signature_fields() {
+        List<Object> fields = Arrays.asList(1, 5_000_000_000L, 21_000, new byte[0], 0, new byte[0]);
+
+        AbstractTransaction transaction =
+                new Deserializer(RlpEncoder.encodeToHex(fields)).deserialize();
+
+        assertNull(transaction.signature);
+        assertNull(transaction.senderPublicKey);
+        assertEquals(1, transaction.nonce);
+        assertNotNull(transaction.id);
+    }
+
+    @Test
+    public void it_should_deserialize_a_transaction_with_empty_signature_fields() {
+        List<Object> fields =
+                Arrays.asList(
+                        1,
+                        5_000_000_000L,
+                        21_000,
+                        new byte[0],
+                        0,
+                        new byte[0],
+                        new byte[0],
+                        new byte[0],
+                        new byte[0]);
+
+        AbstractTransaction transaction =
+                new Deserializer(RlpEncoder.encodeToHex(fields)).deserialize();
+
+        assertNull(transaction.signature);
+    }
+
+    @Test
+    public void it_should_try_to_recover_a_signature_with_an_empty_r_value() {
+        List<Object> fields =
+                Arrays.asList(
+                        1,
+                        5_000_000_000L,
+                        21_000,
+                        new byte[0],
+                        0,
+                        new byte[0],
+                        Network.get().chainId() * 2 + 35,
+                        new byte[0],
+                        new byte[] {1});
+
+        Deserializer deserializer = new Deserializer(RlpEncoder.encodeToHex(fields));
+
+        assertThrows(IllegalArgumentException.class, deserializer::deserialize);
     }
 }

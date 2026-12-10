@@ -2,7 +2,7 @@ package org.arkecosystem.crypto.transactions.deserializers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.google.gson.internal.LinkedTreeMap;
+import java.util.Map;
 import org.arkecosystem.crypto.enums.TransactionTypeGroup;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
@@ -12,10 +12,9 @@ import org.junit.jupiter.api.Test;
 public class HtlcLockTest {
     @Test
     void passphrase() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/htlc-lock-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/htlc-lock-sign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -29,13 +28,11 @@ public class HtlcLockTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset =
-                (LinkedTreeMap<String, Object>)
-                        ((LinkedTreeMap<String, Object>) data.get("asset")).get("lock");
+        Map<String, Object> asset =
+                (Map<String, Object>) ((Map<String, Object>) data.get("asset")).get("lock");
 
         assertEquals((asset.get("secretHash")), actual.asset.htlcLockAsset.secretHash);
-        LinkedTreeMap<String, Object> assetExpiration =
-                ((LinkedTreeMap<String, Object>) asset.get("expiration"));
+        Map<String, Object> assetExpiration = ((Map<String, Object>) asset.get("expiration"));
         assertEquals(
                 ((Double) assetExpiration.get("type")).intValue(),
                 actual.asset.htlcLockAsset.expiration.type.getValue());
@@ -47,10 +44,10 @@ public class HtlcLockTest {
 
     @Test
     void passphraseVendorField() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/htlc-lock-with-vendor-field-sign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -64,13 +61,11 @@ public class HtlcLockTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset =
-                (LinkedTreeMap<String, Object>)
-                        ((LinkedTreeMap<String, Object>) data.get("asset")).get("lock");
+        Map<String, Object> asset =
+                (Map<String, Object>) ((Map<String, Object>) data.get("asset")).get("lock");
 
         assertEquals((asset.get("secretHash")), actual.asset.htlcLockAsset.secretHash);
-        LinkedTreeMap<String, Object> assetExpiration =
-                ((LinkedTreeMap<String, Object>) asset.get("expiration"));
+        Map<String, Object> assetExpiration = ((Map<String, Object>) asset.get("expiration"));
         assertEquals(
                 ((Double) assetExpiration.get("type")).intValue(),
                 actual.asset.htlcLockAsset.expiration.type.getValue());
@@ -83,10 +78,10 @@ public class HtlcLockTest {
 
     @Test
     void secondPassphrase() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/htlc-lock-secondSign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -100,13 +95,11 @@ public class HtlcLockTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset =
-                (LinkedTreeMap<String, Object>)
-                        ((LinkedTreeMap<String, Object>) data.get("asset")).get("lock");
+        Map<String, Object> asset =
+                (Map<String, Object>) ((Map<String, Object>) data.get("asset")).get("lock");
 
         assertEquals((asset.get("secretHash")), actual.asset.htlcLockAsset.secretHash);
-        LinkedTreeMap<String, Object> assetExpiration =
-                ((LinkedTreeMap<String, Object>) asset.get("expiration"));
+        Map<String, Object> assetExpiration = ((Map<String, Object>) asset.get("expiration"));
         assertEquals(
                 ((Double) assetExpiration.get("type")).intValue(),
                 actual.asset.htlcLockAsset.expiration.type.getValue());
@@ -119,10 +112,10 @@ public class HtlcLockTest {
 
     @Test
     void secondPassphraseVendorField() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/htlc-lock-with-vendor-field-secondSign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -136,13 +129,11 @@ public class HtlcLockTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset =
-                (LinkedTreeMap<String, Object>)
-                        ((LinkedTreeMap<String, Object>) data.get("asset")).get("lock");
+        Map<String, Object> asset =
+                (Map<String, Object>) ((Map<String, Object>) data.get("asset")).get("lock");
 
         assertEquals((asset.get("secretHash")), actual.asset.htlcLockAsset.secretHash);
-        LinkedTreeMap<String, Object> assetExpiration =
-                ((LinkedTreeMap<String, Object>) asset.get("expiration"));
+        Map<String, Object> assetExpiration = ((Map<String, Object>) asset.get("expiration"));
         assertEquals(
                 ((Double) assetExpiration.get("type")).intValue(),
                 actual.asset.htlcLockAsset.expiration.type.getValue());

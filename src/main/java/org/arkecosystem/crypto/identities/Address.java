@@ -4,7 +4,7 @@ import com.google.common.primitives.Bytes;
 import org.arkecosystem.crypto.configuration.Network;
 import org.arkecosystem.crypto.encoding.Base58;
 import org.arkecosystem.crypto.encoding.Hex;
-import org.bitcoinj.core.ECKey;
+import org.bitcoinj.crypto.ECKey;
 import org.bouncycastle.crypto.digests.RIPEMD160Digest;
 
 public class Address {

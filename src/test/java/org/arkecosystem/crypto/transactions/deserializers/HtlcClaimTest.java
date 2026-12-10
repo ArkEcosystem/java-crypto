@@ -2,7 +2,7 @@ package org.arkecosystem.crypto.transactions.deserializers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.google.gson.internal.LinkedTreeMap;
+import java.util.Map;
 import org.arkecosystem.crypto.enums.TransactionTypeGroup;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
@@ -13,10 +13,9 @@ public class HtlcClaimTest {
 
     @Test
     void passphrase() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/htlc-claim-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/htlc-claim-sign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -30,9 +29,8 @@ public class HtlcClaimTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset =
-                (LinkedTreeMap<String, Object>)
-                        ((LinkedTreeMap<String, Object>) data.get("asset")).get("claim");
+        Map<String, Object> asset =
+                (Map<String, Object>) ((Map<String, Object>) data.get("asset")).get("claim");
         assertEquals(
                 (asset.get("lockTransactionId")), actual.asset.htlcClaimAsset.lockTransactionId);
         assertEquals((asset.get("unlockSecret")), actual.asset.htlcClaimAsset.unlockSecret);
@@ -40,10 +38,10 @@ public class HtlcClaimTest {
 
     @Test
     void secondPassphrase() {
-        LinkedTreeMap<String, Object> fixture =
+        Map<String, Object> fixture =
                 FixtureLoader.load("transactions/v2-ecdsa/htlc-claim-secondSign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -57,9 +55,8 @@ public class HtlcClaimTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset =
-                (LinkedTreeMap<String, Object>)
-                        ((LinkedTreeMap<String, Object>) data.get("asset")).get("claim");
+        Map<String, Object> asset =
+                (Map<String, Object>) ((Map<String, Object>) data.get("asset")).get("claim");
         assertEquals(
                 (asset.get("lockTransactionId")), actual.asset.htlcClaimAsset.lockTransactionId);
         assertEquals((asset.get("unlockSecret")), actual.asset.htlcClaimAsset.unlockSecret);

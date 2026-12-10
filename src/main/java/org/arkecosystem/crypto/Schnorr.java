@@ -1,7 +1,7 @@
 package org.arkecosystem.crypto;
 
 import java.math.BigInteger;
-import org.bitcoinj.core.Sha256Hash;
+import org.bitcoinj.base.Sha256Hash;
 
 /** Heavily inspired in https://github.com/miketwk/bip-schnorr-java/blob/master/Schnorr.java */
 public class Schnorr {
@@ -35,8 +35,7 @@ public class Schnorr {
                             .mod(p);
         else
             lam =
-                    (p2[1]
-                                    .subtract(p1[1])
+                    (p2[1].subtract(p1[1])
                                     .multiply(p2[0].subtract(p1[0]).modPow(p.subtract(TWO), p)))
                             .mod(p);
 

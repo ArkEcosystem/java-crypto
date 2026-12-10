@@ -1,7 +1,7 @@
 package org.arkecosystem.crypto.signature;
 
-import org.bitcoinj.core.ECKey;
-import org.bitcoinj.core.SignatureDecodeException;
+import org.bitcoinj.crypto.ECKey;
+import org.bitcoinj.crypto.SignatureDecodeException;
 
 public class ECDSAVerifier implements Verifier {
     @Override

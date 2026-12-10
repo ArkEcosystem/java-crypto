@@ -52,7 +52,7 @@ public class PrivateKeyTest {
 
     @Test
     public void sign_produces_a_65_byte_signature_recoverable_to_the_signer_public_key() {
-        byte[] message = org.bitcoinj.core.Sha256Hash.hash("payload".getBytes());
+        byte[] message = org.bitcoinj.base.Sha256Hash.hash("payload".getBytes());
 
         byte[] signature = PrivateKey.sign(message, "this is a top secret passphrase");
 
@@ -64,8 +64,9 @@ public class PrivateKeyTest {
 
     @Test
     public void sign_with_eckey_overload_matches_passphrase_overload() {
-        byte[] message = org.bitcoinj.core.Sha256Hash.hash("payload".getBytes());
-        org.bitcoinj.core.ECKey key = PrivateKey.fromPassphrase("this is a top secret passphrase");
+        byte[] message = org.bitcoinj.base.Sha256Hash.hash("payload".getBytes());
+        org.bitcoinj.crypto.ECKey key =
+                PrivateKey.fromPassphrase("this is a top secret passphrase");
 
         byte[] viaPassphrase = PrivateKey.sign(message, "this is a top secret passphrase");
         byte[] viaEcKey = PrivateKey.sign(message, key);

@@ -108,6 +108,10 @@ public class FixtureSignVerificationTest {
                 "transactions/v2-schnorr/transfer-multiSign",
                 "transactions/v2-schnorr/multi-payment-with-vendor-field-multiSign",
                 "transactions/v2-schnorr/delegate-resignation-multiSign",
+                "transactions/v2-schnorr/bls-public-key-registration-sign",
+                "transactions/v2-schnorr/bls-public-key-registration-with-old-key-sign",
+                "transactions/v2-schnorr/bls-public-key-registration-secondSign",
+                "transactions/v2-schnorr/bls-public-key-registration-multiSign",
             })
     void checkSchnorrSignature(String file) {
         Map<String, Object> fixture = FixtureLoader.load(file);
@@ -169,6 +173,10 @@ public class FixtureSignVerificationTest {
                 "transactions/v2-schnorr/transfer-multiSign",
                 "transactions/v2-schnorr/multi-payment-with-vendor-field-multiSign",
                 "transactions/v2-schnorr/delegate-resignation-multiSign",
+                "transactions/v2-schnorr/bls-public-key-registration-sign",
+                "transactions/v2-schnorr/bls-public-key-registration-with-old-key-sign",
+                "transactions/v2-schnorr/bls-public-key-registration-secondSign",
+                "transactions/v2-schnorr/bls-public-key-registration-multiSign",
             })
     void checkSigningAgainProducesSameSignature(String file) {
         Map<String, Object> fixture = FixtureLoader.load(file);

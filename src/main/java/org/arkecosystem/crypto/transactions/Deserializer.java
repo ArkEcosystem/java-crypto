@@ -10,6 +10,7 @@ import java.util.Set;
 import org.arkecosystem.crypto.encoding.Hex;
 import org.arkecosystem.crypto.enums.CoreTransactionTypes;
 import org.arkecosystem.crypto.enums.TransactionTypeGroup;
+import org.arkecosystem.crypto.transactions.types.BlsPublicKeyRegistration;
 import org.arkecosystem.crypto.transactions.types.DelegateRegistration;
 import org.arkecosystem.crypto.transactions.types.DelegateResignation;
 import org.arkecosystem.crypto.transactions.types.HtlcClaim;
@@ -49,6 +50,9 @@ public class Deserializer {
         coreTransactionTypes.put(CoreTransactionTypes.HTLC_LOCK.getValue(), new HtlcLock());
         coreTransactionTypes.put(CoreTransactionTypes.HTLC_CLAIM.getValue(), new HtlcClaim());
         coreTransactionTypes.put(CoreTransactionTypes.HTLC_REFUND.getValue(), new HtlcRefund());
+        coreTransactionTypes.put(
+                CoreTransactionTypes.BLS_PUBLIC_KEY_REGISTRATION.getValue(),
+                new BlsPublicKeyRegistration());
 
         transactionGroups.put(TransactionTypeGroup.CORE.getValue(), coreTransactionTypes);
 

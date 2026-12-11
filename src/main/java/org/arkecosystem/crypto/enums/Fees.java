@@ -11,7 +11,8 @@ public enum Fees {
     DELEGATE_RESIGNATION(2_500_000_000L),
     HTLC_LOCK(10_000_000L),
     HTLC_CLAIM(0L),
-    HTLC_REFUND(0L);
+    HTLC_REFUND(0L),
+    BLS_PUBLIC_KEY_REGISTRATION(500_000_000L);
 
     private final Long value;
 

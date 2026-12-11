@@ -11,7 +11,8 @@ public enum CoreTransactionTypes {
     DELEGATE_RESIGNATION(7),
     HTLC_LOCK(8),
     HTLC_CLAIM(9),
-    HTLC_REFUND(10);
+    HTLC_REFUND(10),
+    BLS_PUBLIC_KEY_REGISTRATION(11);
 
     private final int value;
 

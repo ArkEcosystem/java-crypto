@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+### Added
+- Add Support for the Core BLS Public Key Registration Transaction Type
+
 ## 1.0.0 - 2020-02-11
 
 ### Changed

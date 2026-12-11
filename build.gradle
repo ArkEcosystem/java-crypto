@@ -1,9 +1,13 @@
+import com.vanniktech.maven.publish.JavaLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+
 plugins {
     id 'java-library'
-    id 'maven-publish'
-    id 'signing'
     id 'jacoco'
     id 'com.diffplug.spotless' version '8.12.0'
+    // Publishes to Maven Central through the Central Portal (OSSRH was shut down in 2025)
+    id 'com.vanniktech.maven.publish' version '0.37.0'
 }
 
 group = 'org.arkecosystem'
@@ -112,81 +116,65 @@ wrapper {
     gradleVersion = '9.9.3'
 }
 
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
-            pom {
-                groupId = project.group
-                version = project.version
-                artifactId = 'crypto'
+mavenPublishing {
+    // Sources and javadoc jars come from the java block above, so they stay Gradle module variants
+    configure(new JavaLibrary(new JavadocJar.None(), new SourcesJar.None()))
 
-                name = 'java-crypto'
-                description = 'A Simple Cryptography Implementation in Java for the ARK CORE Blockchain Framework.'
-                url = 'https://sdk.ark.dev/java/crypto'
-                inceptionYear = '2018'
+    publishToMavenCentral()
+    signAllPublications()
 
-                licenses {
-                    license {
-                        name = 'MIT'
-                        distribution = 'repo'
-                    }
-                }
+    coordinates(project.group as String, 'crypto', project.version as String)
 
-                developers {
-                    developer {
-                        name = 'Kovač Žan'
-                        email = 'zan@ark.io'
-                        organization = 'ARK Ecosystem'
-                        organizationUrl = 'https://ark.io'
-                    }
-                    developer {
-                        name = 'Kristjan Košič'
-                        email = 'kristjan@ark.io'
-                        organization = 'ARK Ecosystem'
-                        organizationUrl = 'https://ark.io'
-                    }
-                    developer {
-                        name = 'Brian Faust'
-                        email = 'brian@ark.io'
-                        organization = 'ARK Ecosystem'
-                        organizationUrl = 'https://ark.io'
-                    }
-                    developer {
-                        name = 'Joshua Noack'
-                        email = 'joshua@ark.io'
-                        organization = 'ARK Ecosystem'
-                        organizationUrl = 'https://ark.io'
-                    }
-                }
+    pom {
+        name = 'java-crypto'
+        description = 'A Simple Cryptography Implementation in Java for the ARK CORE Blockchain Framework.'
+        url = 'https://sdk.ark.dev/java/crypto'
+        inceptionYear = '2018'
 
-                scm {
-                    connection = 'scm:git:git://github.com/ArkEcosystem/java-crypto.git'
-                    developerConnection = 'scm:git:ssh://github.com:ArkEcosystem/java-crypto.git'
-                    url = 'https://github.com/ArkEcosystem/java-crypto'
-                }
+        licenses {
+            license {
+                name = 'MIT'
+                url = 'https://opensource.org/licenses/MIT'
+                distribution = 'repo'
             }
         }
-    }
 
-    repositories {
-        mavenLocal()
-        maven {
-            name = "OSSRH"
-            url = "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
-            credentials {
-                username = System.getenv("MAVEN_USERNAME")
-                password = System.getenv("MAVEN_PASSWORD")
+        developers {
+            developer {
+                name = 'Kovač Žan'
+                email = 'zan@ark.io'
+                organization = 'ARK Ecosystem'
+                organizationUrl = 'https://ark.io'
             }
+            developer {
+                name = 'Kristjan Košič'
+                email = 'kristjan@ark.io'
+                organization = 'ARK Ecosystem'
+                organizationUrl = 'https://ark.io'
+            }
+            developer {
+                name = 'Brian Faust'
+                email = 'brian@ark.io'
+                organization = 'ARK Ecosystem'
+                organizationUrl = 'https://ark.io'
+            }
+            developer {
+                name = 'Joshua Noack'
+                email = 'joshua@ark.io'
+                organization = 'ARK Ecosystem'
+                organizationUrl = 'https://ark.io'
+            }
+        }
+
+        scm {
+            connection = 'scm:git:git://github.com/ArkEcosystem/java-crypto.git'
+            developerConnection = 'scm:git:ssh://github.com:ArkEcosystem/java-crypto.git'
+            url = 'https://github.com/ArkEcosystem/java-crypto'
         }
     }
 }
 
 signing {
-    def signingKey = findProperty("signingKey")
-    def signingPassword = findProperty("signingPassword")
-    if (signingKey && signingPassword) {
-        useInMemoryPgpKeys(signingKey as String, signingPassword as String)
-        sign publishing.publications.mavenJava
-    }
+    // Maven Central requires signed artifacts, local publishing does not need a key
+    required = { gradle.taskGraph.allTasks.any { it.name.endsWith('ToMavenCentralRepository') } }
 }

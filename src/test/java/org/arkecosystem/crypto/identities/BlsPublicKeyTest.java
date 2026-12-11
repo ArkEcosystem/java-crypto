@@ -48,6 +48,11 @@ class BlsPublicKeyTest {
     }
 
     @Test
+    void rejectsANullPassphrase() {
+        assertThrows(NullPointerException.class, () -> BlsPublicKey.fromPassphrase(null));
+    }
+
+    @Test
     @EnabledOnJre(JRE.JAVA_8)
     void explainsThatBlstIsUnavailableOnJava8() {
         UnsupportedOperationException exception =

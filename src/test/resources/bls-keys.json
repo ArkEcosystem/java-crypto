@@ -1,0 +1,422 @@
+{
+    "czech": [
+        {
+            "mnemonic": "omeleta sekta kopnout stvol pecka penalta okrasa balonek obvinit ulita trest terapie pevnina zeptat expedice periskop majitel pianista sazenice letokruh zmodrat holka riskovat roztok",
+            "address": "0x434e5F0795A77f3221373560e69dFE5D8BEA8146",
+            "chainId": 11812,
+            "validatorPrivateKey": "11fab985bb334a4310e980a61aa88a6d57373a6f46bfb9fe3042d1c0689ddcf2",
+            "validatorPublicKey": "0x8000f9c50c86215314916a65c058eef2512e05d1e681f303d2a00b145c781f9b68209228a45b9acfc01738b6373f567c",
+            "validatorPop": "0xb35e4b5ddc82d7cec81ff553ffc9396385363a4686d46dd7aaca919a518aa51a443a29b5d0f8adb9b05cf9cb652d72a311e127e59ba5a28ea758fc7fb756d8965fb2b23791134b61397517ea7966dcd862daac38ab0063465f2fec2850772668"
+        },
+        {
+            "mnemonic": "losos modelka kravata novota jiskra sekera zlehka chirurg samota obloha naprosto konina pudl jinak vzadu zrnitost etiketa kujnost bedna mosaz pacient kozoroh kauza obrazec",
+            "address": "0x1f9F84ecCb6E34FBB79f9F2b66F9849cad5603A9",
+            "chainId": 11812,
+            "validatorPrivateKey": "0877bf628f04c94b8f5116c21c88d15ec4c2867d9b6cb4d312fead5e7209df5e",
+            "validatorPublicKey": "0xa824e8e7f73b7d67981d8ff96a0efa5fb0b526504a3884f1b31a9979bbf31ce5ea5d6ea167426dd8dfe3a29ec0ef3c6c",
+            "validatorPop": "0xae3e27db77b96e3a5b8543fd9f0793db055ca9c5e26f35e1380b4acf4a4e61683ea2e2c5a7173ede8124c97f3a8bf57d0cd7bfb0d911ed5acaa18da4902be3f308d19fbc23b548d64796ab3a9a4961601c68562d043a9a6807864a76b701bced"
+        },
+        {
+            "mnemonic": "krmelec agrese raft zlost napevno krasopis bufet leckdy postava malina sesuv hoblina koncept panika teplota prosba letokruh sokol utonout truhlice fukar zkoumat zrzavost vymizet",
+            "address": "0x5a88A434b0322D15bB0647c64ADa9E37039E44bF",
+            "chainId": 11812,
+            "validatorPrivateKey": "71bfbbe92be0e67bd4ea5058a2286b85fde1729c71b7320b316ff7cf87e5dc5b",
+            "validatorPublicKey": "0x89116d49fa0eef7efd12a88f610c28f839889e38c8231543371e909845d57c60444dcb38aca418978865fdc8cb482197",
+            "validatorPop": "0x91dda4ba6c525761fb126109c926ece89179255ebb4fb5919aee9f47a7cd7c9e9e3d127d62c9abf3430b23af0a17d31210fa16a0a2cc999052692e17909ba6214cc819a6d335a707b27b8c48fe997f7cec834668709aad127906f138601b6155"
+        },
+        {
+            "mnemonic": "sesadit nasekat zlato riskovat burza servis iluze vymezit nuda hrubost baletka decibel povrch tramp bizon kytice mravenec smrtka exkurze hmyz lomcovat mahagon sluch tiskopis",
+            "address": "0xf483E2780318F3f4C46C0e4044a886dd2527d8aA",
+            "chainId": 11812,
+            "validatorPrivateKey": "4461af9bce9d7260ccafcf57c1a2e6a0b6a916b5e00281be441da220d674e9a3",
+            "validatorPublicKey": "0xa863abfae4bb6b00a8709abd0ff17998036c6066556cf1ac61afee1e4bb3f7a5092050e67b4c3ec5b39955bea761de12",
+            "validatorPop": "0x990ce291d6fdc3f2b3ea76bb9f98bf87f6e964d2a89151d33e2225b64eecc6442084d50a674b021651fed6d095231720059b9708dfddd83c0dc58d95129d66bc77eee0695a3b0c699a52d03abd0569abca1c4607af5ed6171f2220476e3be0b1"
+        },
+        {
+            "mnemonic": "mzda vyjasnit odplout vypadat cyklista figurant doklad buchta smrtka vandal odvolat truchlit korzet mandle vypustit bubnovat mazlit minibar dojnice sasanka majorita upoutat podcenit pobyt",
+            "address": "0xb5989b010Bc46E60De927f2271d83bbdE0d80479",
+            "chainId": 11812,
+            "validatorPrivateKey": "12968d26e3dcca50d96634440e05931eeef5d45749ea96da674bb27f84f4abd9",
+            "validatorPublicKey": "0x92018f5c2add62894d6c99ab57150b0d7a66522be61a9300b579c5d297133ad300e3e5113407abf299824c27a501c685",
+            "validatorPop": "0xa730d7f39738839ba28883b28255b689e624e71364b5037c3da9dc2699d14e38e341ba1323c9e647e1f70b023f5f13e7085ee2c14ad0a5ca50d143026bab7ed43dca169f631c0ea23129524439353c2a6a137018ba8e3179076f8e11cb0272cf"
+        }
+    ],
+    "chinese_simplified": [
+        {
+            "mnemonic": "循 熔 存 块 伸 牛 课 铃 孩 涨 户 驻 达 专 荣 校 候 英 提 论 羽 块 寄 溶",
+            "address": "0xFE5b8Da4762566982673219D64e535798B1E0bc4",
+            "chainId": 11812,
+            "validatorPrivateKey": "124fe71b40ee0b44b0371480f3da63520ddc66f9d1925c128ddd62d4871911d8",
+            "validatorPublicKey": "0xa882b16b04573e22eba614fdb368b11cbcb7a73c78116b89442f5accb9c42357e2ebb90b436f52c8e0a80cca0729b8aa",
+            "validatorPop": "0xb1ff989d49cef9da2f07d0e2e0c38cead2182fd2f5ac7214a1d005cf759d6984984413bee8ad1b3dd513259fa8e90eb50202c79121085bdd9f84d18a9190700ae84108e31251491f1eeeec14262ce35ef4f0d0e2815e321e97e1e2d05102a86a"
+        },
+        {
+            "mnemonic": "死 斥 更 允 误 宽 奋 损 相 买 者 母 默 唱 障 绝 断 宋 杯 歪 吗 件 舍 雨",
+            "address": "0x07fc6db21443564D64028311DCbE40a0B754b692",
+            "chainId": 11812,
+            "validatorPrivateKey": "5ef18ba3a547f1e14b4050a6b28e64a41e9488184b3ae71b2127bfdd0db5bfc5",
+            "validatorPublicKey": "0xb049f63ea6d69eb02c2829d5e63f25dbdabc1cb9ceb1ea4f9831cdfd76418a25b756584cd7ee935311701457d4a8c655",
+            "validatorPop": "0xac5c4dd8a939ec582752049bf61a2484feceb4d4361f03d309636f7c0d30f98347f570b51eb71e0b4abc353ab0cb72dd17107b4445209a208e0d12af7b18ace34bbb5c61898a3c2a510a9edbc8c23d8cf22a44081cf0791178929331aec9032f"
+        },
+        {
+            "mnemonic": "弄 章 雕 端 本 种 摆 产 炭 仪 味 米 径 习 轴 熙 腹 遗 统 纹 血 彼 竹 矿",
+            "address": "0xa1448B9D92733f1CC8C6056215E83B6CC4470B3F",
+            "chainId": 11812,
+            "validatorPrivateKey": "58c8b0b142dd88b388f4845ecfdc1f29249a2b7bce3e1989c31aa56454ed3d30",
+            "validatorPublicKey": "0x8ac5ba4236c6223fece6c8b02bb22328b7c65d11046a28a07ff3d416de352decc547faa0fdd3e6262caed4b98de0b34b",
+            "validatorPop": "0xacba24b2d42022b95b093ec8c64b812d9b48fd01f87297eb02e561c3d09737ded906f74050e9468db0f67bcfefd2637519ba8f2b75082f3d33387f04ed798a615248d87fbd3015dd2e89ae62201195db214e6f57d62be625edcf64b05611d25d"
+        },
+        {
+            "mnemonic": "液 钠 形 资 埃 林 灭 座 塑 冬 醒 签 继 剂 勾 罢 过 乏 秩 似 辨 悉 接 一",
+            "address": "0x723a8d8691ED350e1859B42ba9dD0deF00e3Cf35",
+            "chainId": 11812,
+            "validatorPrivateKey": "564baabce0dfdbd46a3635e26fdf5ec3836345467aea3d462f82b64a1fb0b9bb",
+            "validatorPublicKey": "0xb897d3aa7a96576fe535a88df4e70ef5ed8621e22a052d95f20a90719f936d9a8f330e1250ad7c1b388965281da0e204",
+            "validatorPop": "0x8bda0f2951546e7e2c2ab7a37479959d82853aa952a17b255e73bf99d55bbc50ba69fe3d783123da5736eac62e3a860a177f8baf38512a6edbcd2eaab363abbc8850d50713ad3755e09224f04241cf0f859becde88bed403f001b989b72fa5f1"
+        },
+        {
+            "mnemonic": "安 变 优 软 残 拨 舰 丘 呈 咨 薄 柯 总 您 办 泪 如 泽 三 碧 伯 译 轮 减",
+            "address": "0xCa3A12B2B4872385E3afA5e08db8AD3f5ae00626",
+            "chainId": 11812,
+            "validatorPrivateKey": "53b9bbcf29f94c43725b1c4db9d1b4cd28e634abae0edd136fffeeebf2bdd387",
+            "validatorPublicKey": "0x97ca5f55a404b34a60acc1e37fd8e1d3b9ef6b9248591f44aa44856f9e5f8b13eb330c119d128a326607ceb06bcf7bf8",
+            "validatorPop": "0xb176b81dc1041a92d80a8e89e2d06fda7d204520c39aa13ecc071d690861d8093a720cf8eee9d4756577dc8c6525d7e31741beb2b049571e592ec0f41bc8a04186940ac7adb8d2c87284ea26ce0460584fd5c06e67783171386502102ed6005b"
+        }
+    ],
+    "chinese_traditional": [
+        {
+            "mnemonic": "藏 排 袋 尋 街 級 鬥 炮 掘 放 絡 盈 籠 造 奮 擬 飄 原 創 江 告 船 傷 遭",
+            "address": "0xB803964F74BD4c07B138B06B1029144632C47C44",
+            "chainId": 11812,
+            "validatorPrivateKey": "14d2360d01cf4e3c3453664c9eed7c6750560627bc7c2a6bb50ac55dbeace6c7",
+            "validatorPublicKey": "0xb68e488c76167b80675650776a548782fa73cf4cb10cec6a00acb86c1eb5df9de1281baf4b18ec0b0860fa37674256d2",
+            "validatorPop": "0x8e6b6b419b7b70faafaae0133e768c04eb0874bbe62c4e50cf55ba0489c1558daeb384b6447cc59bd04966f255831f511868d75a13fa1dd0dcbc054248d8cd0782c20ebede1b212da46adc6bf7effd1b6c620c52539dfe3e6fce74cbd3c40ea0"
+        },
+        {
+            "mnemonic": "住 祖 洪 秘 徹 途 賴 固 始 睡 倡 托 璃 祥 盜 播 腐 雜 催 弧 味 結 操 倆",
+            "address": "0xC8127d2a1d5aEF6aa26C3479ba6d50C73ACdF1Fa",
+            "chainId": 11812,
+            "validatorPrivateKey": "704b87a479940945b34c19c182f1509d75e6d37233a585ea27e4e519c38dc21b",
+            "validatorPublicKey": "0xa9d6d9f638c49d2dedc0f429e32b30fa988f5610b05594bd4d116aa8e32a4e34b54c34f9d2b0e04fb1b876a462955c28",
+            "validatorPop": "0xa4556e2e222f77c3beaafd372d5a46660e3e706adbddaad616095043d56a937e3ba8c456e8849215e0307025ab80bc9213165b321f14b7685ebbadb610434ec21eca57c9205645698bdfcf3093d71c5e4539cb1a453b486b324138d6fba4f80d"
+        },
+        {
+            "mnemonic": "肌 飄 鈴 例 狀 夠 直 際 勘 酷 遠 灰 健 熟 及 共 非 靠 牲 職 指 建 奪 園",
+            "address": "0x8B449491FC9cF851636A9E1311b775D203eB226E",
+            "chainId": 11812,
+            "validatorPrivateKey": "0ae3fc67b307f9c807a360b69259a1f0862935bdf89ca7f3bcd8b5bbcd23ffec",
+            "validatorPublicKey": "0xb11841578f8c235cc4b7777668005ca327827ee06c8570ffea0ede629d1b7558852f6f311d79589dc67c4ee3ca4e810b",
+            "validatorPop": "0xa95f4abd8d60d59fd30a5373b3ef9de81badecea68f2fa579f1acf7886b39bea49362f2d1871c76e61fba06de651f72a07d52f26f12a18aa3f8c35baafeabaa6a92bbf1934aad4fea281d62dfbeecd65abd209ebeacafc60d00ad2afec0903b1"
+        },
+        {
+            "mnemonic": "道 變 泥 低 於 撐 憑 嫂 脅 偽 湧 縮 廣 湖 實 版 召 籠 哥 彭 悄 覺 知 賓",
+            "address": "0x29ca5Db7c277f8Be1AB42E09997301378EbfBc0D",
+            "chainId": 11812,
+            "validatorPrivateKey": "5a6c321b88dee2a8bf52b3a9a18de35cf9d6edfba1c6513e0a2b51714aebc16d",
+            "validatorPublicKey": "0xb38c05873ad5b526f9e8b7031c3a1e132c6580a7ce5f5f5a49ced563e92b7c3ae3b5f6984ac6dac880b07e9f368ce18a",
+            "validatorPop": "0xa3fd466e93ccfe3e146a7c6e93e6706f23e4a256daedfda69f9911ecdfcaafd19a3ad4a42abc3573967908fc0fbb3ec806bcacfa06cee469e21bbfcf7ad4bbff4e425f16b7cc8d7cc6d3ba270ec52a71badb538358b87ee8833b423aef7d7a0c"
+        },
+        {
+            "mnemonic": "敲 血 派 戰 輥 杭 熙 閱 鈣 蒼 很 親 恩 眉 眉 找 婆 肅 學 噴 棱 廷 患 晉",
+            "address": "0xD4f6A0718A901F44dA5983DFeD7f6A8f7793c53F",
+            "chainId": 11812,
+            "validatorPrivateKey": "467b0c124c1b49f63826e796dc5b1ecba60454561b6e983b5170386a8571d8f0",
+            "validatorPublicKey": "0xa393e4c33eb5f50968abdfb2ed7e5d1e46941b5c7869096d97bccead74076a621033c3a4859a280f0461faaf6aa3f87f",
+            "validatorPop": "0xa396b7f56548b44838bc1664a729dd6d58d82fcf60b6629697aa5a3a8001cb0276a8f96df81dc627e897b1f11629c28a07fcb3f5a0bd32ff6e30f414469f11b05581b4ae6e1b60860e9a2bad16071079e8c74dc56a84d770ecdca4d169ef50bb"
+        }
+    ],
+    "korean": [
+        {
+            "mnemonic": "냉방 실내 장소 김밥 부근 언덕 시선 올해 백색 명예 웃어른 강수량 심사 평가 대출 고장 구름 본부 법칙 가상 의논 나침반 지름길 공항",
+            "address": "0xEB55bCC89cB56333a8fa7b85DC00fcA9AD12010b",
+            "chainId": 11812,
+            "validatorPrivateKey": "48679df2e607fb5881e409a27ba7b9c02b233c0b041f6e0d7657e65766cbfa4e",
+            "validatorPublicKey": "0xb91a84761cdfda2b736f8406e2ceabbadf690d3eadc4d8f60cc2f8090ce942759e574f67bf87794a3d4684270a5d22aa",
+            "validatorPop": "0x968991245624f62f03fb62eefe116f65376abd846736b0330e557e3b8c65cd65110d508a1ce6db635e88bb0f4fc916d912aefa6291528eed0d66ae2447a210291dcb2b6d20a289eeedb7e42b87256d38272b860f301a20d2488a1d942e867593"
+        },
+        {
+            "mnemonic": "당장 안동 평균 생활 쾌감 연애 손해 공업 책상 고춧가루 백화점 줄거리 중국 출판 콘서트 교과서 현실 활짝 올가을 불행 도덕 신용 학용품 노력",
+            "address": "0xeAC8F2eBfEBEE325ca0F0F4C3B9B0ab2a4e66884",
+            "chainId": 11812,
+            "validatorPrivateKey": "540c86653b9931f2cc761dd11e25a3f0a90a44bdd57c19fbc140091e19a78b8e",
+            "validatorPublicKey": "0x957bbad99767e0cd42146926525267cd19a06fb180e4a2ca10c06021409f9aa8d5e80542ae793422d1cd1bfda3b8a353",
+            "validatorPop": "0x924d66a21dcd8d608220388a4c31e4f8a9a32a0378e2593cb940b1219945d3b7ec2a26d1db4a19af7cc3925130b27ac50d466480b3a656381bde727434a6e756b08401844e1e51e438eafec3fa7d545d56142434333eb3fee42d0bf6dfecf929"
+        },
+        {
+            "mnemonic": "모금 실태 각자 무지개 특히 탁구 밥상 우체국 야옹 어쨌든 홍수 친구 일치 양주 집단 장마 눈물 단독 행동 환영 규칙 팩스 경치 서클",
+            "address": "0xd8478d9aaAbD8D2Ae16F98599b4522d1B4630AdB",
+            "chainId": 11812,
+            "validatorPrivateKey": "3ee011287dd7c3e7d95ee18ad01f6b2abbcf70bce43e4579c1912fc0d42c011c",
+            "validatorPublicKey": "0x8cc6cdd043143e80651fc8e961750a9d0abd7a9786bc15ffa0f675104d7d52608f8523ef33171ef3c6254d4180af3184",
+            "validatorPop": "0x9834785b3921230f9ccdb591d5142246266812b552710af24ce06b6fd7ed06730a4e227214ae725e3949aa8c2e2538060ea723f56554bed2d3448fb2861b75900d5b2c9edc985eb4ede051b61f6fb3a56b513d12436ec02d6269d7bd75f137b7"
+        },
+        {
+            "mnemonic": "전주 후춧가루 보안 양주 원인 많이 경찰 변신 안동 협력 소속 자동 시장 당연히 우산 차라리 지방 냇물 장래 간접 미용실 비용 해수욕장 차남",
+            "address": "0x816F7F14ED6747E9d8aB2Ea95D91911784B30292",
+            "chainId": 11812,
+            "validatorPrivateKey": "67fdedc7e695dc51e94a24d447d187e96fe24f236b5b16f9c64ea83c25fe4311",
+            "validatorPublicKey": "0x82005bb6cef43bb58680e70a34798e786db4b844b2f38fe0185540cc6e8017d5ddd2465f75109a5680e34bceadda6124",
+            "validatorPop": "0x944d2c913c64c2a2d62faa3af244ebc7c419fd6cecce8ec07925b9aac142200c33aeedbe8d91198ae94808214066bbdf006499b6daa69b9fde29bb1120113ffe78a334b346bb102527669ef63bf589ae4312183f574f31135d317daa7d905e5c"
+        },
+        {
+            "mnemonic": "초청 간접 경상도 양파 책임 피망 주머니 예전 초콜릿 준비 자정 항구 방법 대학 병아리 졸음 마누라 잠옷 명의 농민 예산 엉망 쾌감 온통",
+            "address": "0xcA4682c2D5392dC51EA94c3444C67e4D182a6b2E",
+            "chainId": 11812,
+            "validatorPrivateKey": "6c304e3417a2bfbd7b8b710a01a3ed1a374cf2548e97e9765d24f048e1fb193f",
+            "validatorPublicKey": "0xa478f0591bc482cfb5e0d87adc090d3b2413bbffa0ef47badcd628190323073e5aaebdd1dc0cfe6ef0da5583faf2f886",
+            "validatorPop": "0x93ac5aafd969b91c263773b576d22e8c4c1729280ca6bcbce64ca2d21e74f27438471a5803023284cdd10e7fd9d550cc0717a9bca930d7aeac93132cfef8170d95732d2991c85fae279f04c890a6c9be9468a69c351dab686db0af45df786c5a"
+        }
+    ],
+    "french": [
+        {
+            "mnemonic": "orageux racine décembre aéronef capuche précieux scandale peigne poisson torche différer oisillon lucide rigoler abaisser immuable insolite cendrier lecture chaise purifier période asservir poney",
+            "address": "0xC573c329e51Ef0b1B0b5A4A1DB037ee23bc185A5",
+            "chainId": 11812,
+            "validatorPrivateKey": "61830a901e72e72fe0ebb84f7af8707b53b88aa160088703cdbc9d382b8ea3a7",
+            "validatorPublicKey": "0x9431da3deebb57bfad8c3c182f0fd3c2e0ac33cfacefc9139fd112d048c915ba2d700f76ee345850bd0c7e394c1d34f7",
+            "validatorPop": "0xa57edac3bf0caa28fa03819b276fe11294836857c1e5cf4de8cc57c867e78c8262d7cdb49be4e38bdc8e19c0131325250e99273bfbcc3c40bdc4ab516cbb26a6d82ebc18b3244041b1f2c566a268521042fdd2a26d049510498ae05c1fee3539"
+        },
+        {
+            "mnemonic": "optique surface nappe pénétrer chaton défensif facette évidence thorax bourse apéritif tatouage boxeur alarmer mérite éolien risible sabler ratisser débattre exaucer véloce joyeux grogner",
+            "address": "0x2fb647927859c278896bdc1389504039D24A8ae3",
+            "chainId": 11812,
+            "validatorPrivateKey": "147feb3a4ad78f74b86ace018bae81349404f928c7414b822deb8764217e4d84",
+            "validatorPublicKey": "0x89e261e68067836675ef6bd75ab0a81ba430caf4a70bd17035bfdee202ff2fee44a9e22246848130b98d1408965e0319",
+            "validatorPop": "0x96d5911326d7fdfd40536cfc9272767b31713e0c25dc323209f74a617033ee555c41216121ab655cdc345fe8edc0370f0052308a70296b7a3a48677ded9c2602f2ff42ff276989936b89d0f6ac2e1d32b111f4b2e282dcd2ea501306dd6c28d5"
+        },
+        {
+            "mnemonic": "majorer ingérer pollen outrager hanneton spatial suspect gloire associer paradoxe lanceur moteur nutritif injure apaiser trilogie graffiti frisson outil horde blond voter audible adéquat",
+            "address": "0x0537932Cc1fC63BDA3767C889d46f95A2b9Ab784",
+            "chainId": 11812,
+            "validatorPrivateKey": "1a6ed8888c48fbd08aa25666cf9222a7c7fa2648cb83968fc227fcb7253e4b76",
+            "validatorPublicKey": "0xb1b326c17acc896a0a77f9044334d64c93e1429129e6d83cac5a923ff5f152a37f24fd117445fa0df91ac47a99ecbf39",
+            "validatorPop": "0x8441cbcdfbef8cf25d4788555f75d7cf5f5119f49c6b332819685f0cb7dde307199d86e80eaa2c810475974bc86373920784d9689ed3e04d40aa6c6745f4c83e4a85a7bca94f83e4a3b54b6e46db1878c81c3ba7f9a796c2dd298bfe38cc6c0f"
+        },
+        {
+            "mnemonic": "cueillir obtenir chaleur voyelle adjuger muraille orque déborder étirer épicerie combat étaler attentif dissiper merle causer dissiper cylindre métal essence hilarant encoche sérum capsule",
+            "address": "0x4D07466b4499b672D536D12d19d6c80B439e01Bd",
+            "chainId": 11812,
+            "validatorPrivateKey": "3aaebadc6b809922762a0487f6382dc982752360f5c862a523dc6768f05a9b5e",
+            "validatorPublicKey": "0x8c24b65a3d2bb1315c6cc94742bd7eb3576eee956b31ed76686f66e01eeffba90bb8db0416caed1db4be57edb80079ae",
+            "validatorPop": "0xaf34593f85f4ed5d1f84178177247ef7fa07e63c4fd6c9ea08b1a7da9a8a3e7184aa0423d568261d68f7bf6f834621ee04bb5a587c5cc1c7ecea0a5362bdadf40d1ce9bc66dc1f58fc0c99f7697da4d97e7efc58262345409d81748fac23ed1c"
+        },
+        {
+            "mnemonic": "soupape opaque sénateur féconder prélude magenta épitaphe cuillère divertir poivre armoire carnage position flairer sphère ingérer entendre fameux superbe abusif marathon ovation prétexte saluer",
+            "address": "0xA03E03fc68ded839b61b5b1A45E50F99281E38d8",
+            "chainId": 11812,
+            "validatorPrivateKey": "4b81b60d6bfc03f23b43364ee915c8ec74704d36680c02a8a8b1a9458ea8e18c",
+            "validatorPublicKey": "0x9054220309471610975b2ef75cfc1e109a0aeeb0ac5816fb67d69d835c9045543c7a897bd94a10f841c1b584f8b756a0",
+            "validatorPop": "0xb3695aa3d2ec7d24a8b65a84b03d339cd15a7dd44e247b1ab60621a0bf9b38ece5e056c4537791f5b08615291006d4ca018cd849e3e378c6b2fd055ddfdb3349fec685621819427db22a2338cc05adabddac1766595fbc4228782c0b897182f7"
+        }
+    ],
+    "italian": [
+        {
+            "mnemonic": "pineta orizzonte monco pomodoro cane progetto dubbio somatico chicca quota pirite sfinge picozza asfalto raffica temuto sodale strutto cenone appetito ducale europa persuaso isolato",
+            "address": "0x3DD8916a2b9163e5Fafd10d075EEf870A4AcdD05",
+            "chainId": 11812,
+            "validatorPrivateKey": "2b46e221597c9daf633742c8a50e1415e916d1d1fee7ebded5f425e9a34cd8b0",
+            "validatorPublicKey": "0xb924b28d8136fa3f602d392aa239ade4d3ce617c22588d61be3d4d43fcbcfde724f03db728ce27b48aee19a599da6385",
+            "validatorPop": "0x88cfb455d34539c63cd8369294b681d6e5f83fe6808fe9ebfc5c344418d7af5117edca8bff71f48215da9cb2d5e49aac0c0e3af410b2bc5ee4ee3a8b34693f309aa3a6adf759f3f21d3cb77a1801453ed594167b2e454f9f331cbecf81d460ea"
+        },
+        {
+            "mnemonic": "vero grado basilico brezza caserma domenica retina mummia girato esaudire veduto sonnifero comune matricola rastrello ghiaccio stabile uncinetto cometa ruga dividere cardo altrove mutevole",
+            "address": "0x0ca83feB1E3a1dbE273Ae1573Fa118bBAaC01608",
+            "chainId": 11812,
+            "validatorPrivateKey": "6328b0b012592bda9901b72ce30e8735e1dd8260fe7cf780f99d0fdfdf420fe0",
+            "validatorPublicKey": "0x81b165e69359185e64d5541b9a5a799f61b1ed1643989c4f649722f09a2eaa47d61a1626551ea4e6df05a50a9bf24b90",
+            "validatorPop": "0x863dc2c0f496cd10701542e3dafd496283ff525bcc061246544660ec82b9427d01b26648bd2b8d6a07acf026274d76e012d174a8e771db1eb52247d3db0da0126b3efbe67268320666874d94fc53d61825c07c503f3c38aaa08b9358b30ee294"
+        },
+        {
+            "mnemonic": "celebre fosso argento simulato grifone autista convegno tannino guardare inglese gilda segnalato savana smentito medesimo macero amanita astice michele monotono upupa burlone ricreduto rogito",
+            "address": "0x035aD027C3DcdE446d4815Ce7EFb3F69Eb70e873",
+            "chainId": 11812,
+            "validatorPrivateKey": "71980cd911fbd1d6447e238f6164038b1e37998fc728eb77bc91f8ab5bffd52c",
+            "validatorPublicKey": "0xad14bc1d97552e932c4c3cdb8a34864db85369ff2a6567eaa549e6d18d2bed96e5139cc98e4a1eaedf05fe3d34b8c3ca",
+            "validatorPop": "0x8fed2d4953ae52785482f8f572b96bfe661470f2afeaf80685b5418c609e1628e314c73c9f549615f2949314c06146180c064252df786aab38b48b04ba5210814771daf7bcb0fb213715fd198a0e7d072c8e552f4ce6eb91e9ea7ab5f33e08b0"
+        },
+        {
+            "mnemonic": "amanita limpido sveglio essenza rete simbolo posa sutura gasolio rodaggio valanga enzima cellulare fulmine evaso torba lenza oltre fisico emulo ciao evviva lardoso sonnifero",
+            "address": "0x75913f8020A9E2ce02ACB50dA56aaD9BDB3F9cE0",
+            "chainId": 11812,
+            "validatorPrivateKey": "09fab0676191ecad40eeb5a6c88cf9d6298b0a63867e7ff2f2797900ebd7b1f7",
+            "validatorPublicKey": "0x82c3d8560556c3e18d1354f5c86df6cdde1b8152538b5c0ebf95e44b0c407ce4178f7ba0a752c4c9357ff068864f69ef",
+            "validatorPop": "0xad73408c121173b8b3bb7cffab0f9f37bfa53fe7a2247b81f4a12470c1e2692c7702c6ac48c00648b0fd03101605e56816bab487a42bb010ee2cf0e7c30f07494ff1b1745cda3e2acbbf2934242c89c16a9082a38580eb2f7c62bad9e9efecb9"
+        },
+        {
+            "mnemonic": "brillante caduco gonna persuaso castello brama ritmico aderire setola esagono alberato sorteggio avvenire orecchino rassegna calamaro tinto movenza candela fascia crostata succoso domato lentezza",
+            "address": "0x22eEeA7cF5Adf31D7C9EE4Ae42eC8dCB8f3064f0",
+            "chainId": 11812,
+            "validatorPrivateKey": "163dd8ebd8a17ce8921a0c4c7fa1edbae74ce463b60f06f0543a49a4fbe70834",
+            "validatorPublicKey": "0x8041c7b226156e65ba217723a5f49cd289e8b907cbae948dc01abfb30e56776688d05664ca2296539e8c034a273806e1",
+            "validatorPop": "0xac5622782e3deb2ad9e78771b302e61b07f1218b7be92c1f96ebcd218450111e47a09349f0ff596705bac049cfd88851193a4c62651e821ab640368cd94a849edf09892fb010a85772a4c6a45c89fb4173c071ff8b78201ce5753b993c9a9672"
+        }
+    ],
+    "spanish": [
+        {
+            "mnemonic": "herir magia aroma chacal buitre sufrir morro pegar batir ámbito laurel oído iglesia moño avellana botín umbral cuarto tejado vereda cubrir promesa cien aseo",
+            "address": "0x3dbF0BE2f667B944A0De244CdDf6Ffd07212D1F1",
+            "chainId": 11812,
+            "validatorPrivateKey": "5b4d3e3c9c28081c6ddc9f48fc727e1bca8d7654d4cbd7d6e61c23c435e6ed0d",
+            "validatorPublicKey": "0xab7318bda3896b5f431aef4b6d58d870caa8acc99e39825cb962ce736de7a4a6bfb24128553bb4ef6c0994cd54b135e5",
+            "validatorPop": "0xab32a57964c6ca75bb9f2943ffb6885b457cc8e17d3e5bedcc74d8653d0271e11a5dc68e1af78a6d30ebdbf918eac2d10470beb3710f2be56ed22290dd82dd5164d9f69b24cde6ab4912ef7a26b408d231a02560b1ea30a852ef42a81352d143"
+        },
+        {
+            "mnemonic": "acoso bambú asegurar iglesia paquete liga urgente bebé obeso cueva brecha enchufe alambre código emitir babor norma esposa testigo tejido fondo quemar ducha este",
+            "address": "0x8b8E98a816b7A0100F02e2eC0EAE5e9D718074Dd",
+            "chainId": 11812,
+            "validatorPrivateKey": "070659bb2ddabf24d29cabe658d61704b84028652b8950fac1c34febddcaf411",
+            "validatorPublicKey": "0x899eaceaa72d2b3f71242a7138595fcc0ff4d85882ed3652eaafb83dd6326cfe9782dc197d63d61724419279d90c90cf",
+            "validatorPop": "0xaa6b1adf995a5c9a5e24eb4b2e9b7b7c6b12d8eb8021cd52d3da3f4651470be781d0bbef81901899b2b4c9c65025f80317d31a628990d9eadc3e85c87fb6a62487c29c31fe79412443c01ab84c5cf85e74bd0edb5544b786769def67b1d4bbe7"
+        },
+        {
+            "mnemonic": "sistema foto bingo basura gajo gozar ogro durar burbuja disco oro evadir mil cajón acto nómina honra monarca cien tirón ayer esposa azote nadar",
+            "address": "0x8549447d7E48AC2e2188d64898c43235268dadd7",
+            "chainId": 11812,
+            "validatorPrivateKey": "4734ef4f5b5cb70378e7e4cd8098c219b17b1165c2e6a2e605008bc2e5772d87",
+            "validatorPublicKey": "0x8ab2796a06e73c3332ea4652d42cf1e328744996746425842ddc5614e3dc8eda4fed5b7bab78e95f9e3ffc4c480097f0",
+            "validatorPop": "0xb30663aba3976c25e3e2b901f269f6b579194bbcc1c27f19bd18ebe82e51a6fdde89c49c5cc2021f1f493595540cc53709900978e7f4eabddd096c23232260d44c9f3fbae733497598ee7167f26cf4882cf8795cb158570f34c94229de26476f"
+        },
+        {
+            "mnemonic": "bobo aceite vacío cuneta lustro sufrir átomo ataque alejar lector febrero tambor afinar vitamina sardina vampiro mínimo taco sorteo azufre cara fiebre mazorca bosque",
+            "address": "0xFAc6e1A518F38d2d8eD3F3bc0d0EAFd98735E401",
+            "chainId": 11812,
+            "validatorPrivateKey": "60703f8ea71f30684a5a0369179c924e4c89ada58f8f9832c5423e866d80c0ef",
+            "validatorPublicKey": "0xb1c557576d41125f6d660e482f35010ce769b4a2defa30e266fe616d264d3b764628c62fcd1d939c2ccb5353c64cad4a",
+            "validatorPop": "0xa204dc60d8a50636f11a7758ccf0506da3a7fad641acf63fe5c491cde4527e1d1f481c8550456f8a19abafd33ef607120f85159dffdf3fe68c90ab948e9e1300847aab2101b5c56da5529f0035baa233b391d59f2c2a7155798694713f23be5c"
+        },
+        {
+            "mnemonic": "pelea taquilla fácil viaje demora monto feliz chupar carga grano marrón romero copia títere sonido agregar timo peligro lobo lupa libertad faraón álbum altar",
+            "address": "0x7dB8ED1343bc2d3e59A03AF2c5A4b8D31FcEbedA",
+            "chainId": 11812,
+            "validatorPrivateKey": "087b195eed0945ed90a6a631c389ebd45393e070b6b9a549ca649b9da04a04b5",
+            "validatorPublicKey": "0xb57dbc9105f2e4dcd2952b9931ad38fdbb5fdb526fdd3880f88dd2178d76cea6c597fffe1f0546217fd5e0d8b35df8df",
+            "validatorPop": "0xa12c1da65995c3159fc3bab0e1554d78791a2cac5748e513446c966db85a41c82595926d0737493043ff5cf54f759b440c0f0d3d7b50a422b69244dccea501c1489e99d08860f934f17319338b9b1a5957f290e4da79cc4cb35e0381eb01a312"
+        }
+    ],
+    "japanese": [
+        {
+            "mnemonic": "すける　おやつ　しめる　したて　たりる　たちばな　ほうりつ　ことば　ちけん　ねぐせ　けんみん　はみがき　になう　ちみどろ　はらう　みえる　はんこ　ばいか　むらさき　せたけ　ようか　ためる　うえき　かゆい",
+            "address": "0x5145BDBd42675EE3Da1ecD1A6f5AA0f17C5cc779",
+            "chainId": 11812,
+            "validatorPrivateKey": "3bfc978bca8cea5c005493bfea939621854061d2bcfead8c118e0e5a85f3bd82",
+            "validatorPublicKey": "0x8781c8bd4f1ed3f834bb98be07ae5316cbad4b33a05573c487412541a06c6618a1eb4e6a4be587d836d6bfe656896cf4",
+            "validatorPop": "0xa811b720a0cfbc3678f2f3d1d2951e2fa01d28e9525601460d64ab7ec28dbccb0defbabf0c009461c07222a4c69d331511666e44bd57c0fcbda7419f173c078293d8ee3a7e891a00390f302e248c80319877e616feb7af605372a36940fcd967"
+        },
+        {
+            "mnemonic": "ひなまつり　しはん　すうせん　ひんこん　こいぬ　まわす　えいが　ほたて　しえい　くうぼ　にっか　しゃざい　らせん　まわり　さめる　るりがわら　きれい　くきょう　しむける　にんたい　にんち　さとおや　ちきん　さいてき",
+            "address": "0xBe53ce9a06358070ca439071E7c7ceCA9e3A5423",
+            "chainId": 11812,
+            "validatorPrivateKey": "0bcf664866a4894b1dd9a8388595c8fe87232ddbb48cd948de7878298c3e18be",
+            "validatorPublicKey": "0x9745023bf806fc3783bfa36344fa5a41d2d47911c375baafd7dc6394a4acdf067137b352a50d56ff4ac9273967b82aff",
+            "validatorPop": "0x98d2e6adc9a14e02464c172f903674acce2e4922ed34a17d5b3147c399028c42fc6dbc86dd59303a297bccb50bc324090275ccd1714cc423cb27d0f3b2819c4dc8a4145a7dc816259a1c679f53dff1594a8606f437cf1f55379768ca400a5041"
+        },
+        {
+            "mnemonic": "ねそべる　ぎんいろ　したみ　ぜんら　せあぶら　せんぬき　いぜん　なこうど　ふおん　たたく　ふるい　おうさま　めいうん　すらすら　くるま　たいはん　あみもの　けさき　けんい　ちぬり　はんのう　あんぜん　ととのえる　ほうそう",
+            "address": "0xFE6144C35aEA9B95AA8db59b1390954fC5999F03",
+            "chainId": 11812,
+            "validatorPrivateKey": "4ff226389f26c025fcf49ab638ad0a378aaa1f1ab1e8b15fdd934cff92e0c397",
+            "validatorPublicKey": "0x807d253f834f4f7bfcd2b00b11c29a631b562bd8fe05da9f55a8f0cd7f5c88348c12d1e6e2753c6c45ba56c8e0945804",
+            "validatorPop": "0xaca0e4da113cdf58eafc43c365c69c225d7d6154990b34e7358b08bf76cea29d670be7c66fabbe9e6b3200cfd33a38400dc49168cfa59d59a67b4ad533be0f4d309acb38a86188f3b99229194338d68a8a80c96884952209f4ba1b40a48fba8e"
+        },
+        {
+            "mnemonic": "まける　べんり　てんとう　おくれる　のらねこ　がっきゅう　のたまう　かのう　はらう　こつぶ　そとがわ　ふひょう　さつえい　せけん　ぬかす　たんてい　ねくら　けんめい　がっこう　しらせる　とつにゅう　ぎじゅつしゃ　こんれい　はつおん",
+            "address": "0xB88f7d4637BE0F504c7dCE61758895c2ad681Dc6",
+            "chainId": 11812,
+            "validatorPrivateKey": "26f00d3558f7ffa4a5c9c6517f7ae0b47f7f58bb45735a4b868b7172f5c289c8",
+            "validatorPublicKey": "0xb65551a8aa25c8266ecb44672236282357a291842af0908c80b64a583c855f1c93d37bf4f779df3a65e903bbda38e75d",
+            "validatorPop": "0x93617f729a59b7ac56e34100c9ff41ff29b4f293dabaec64c5cc011d15faf69651bd7be537843c5ea2310395c646311307f3006c90997bbe03e5b347be5c1c7fe1638d07913dbc75f4ae453a693e3d7625ddf55b7790cb529d289d4b2a64044b"
+        },
+        {
+            "mnemonic": "はんぼうき　ひいき　ねあげ　ためる　ついか　まなぶ　こあくま　わらう　めんせき　げきちん　みけん　うぶげ　せんろ　ちたい　いんよう　かいすいよく　ろれつ　かいしゃ　たいき　たかね　そんざい　あつめる　きつえん　きくばり",
+            "address": "0xBE88606fb9b002f898E066380A56f314502Cc01E",
+            "chainId": 11812,
+            "validatorPrivateKey": "3c49518e65e2170ea02a5a6d851fec0a80034331ead88e3764a1f48c1c08cc7f",
+            "validatorPublicKey": "0x99c23bc0f897897fc07064d7b721facfed205a37b1aa2265d8d11dc678e72fd1360969a3921c00dbfb1b4c9be27c99e9",
+            "validatorPop": "0x9165d4d17c316ac50e337864f09214d4d0965bd44faa254f1928a03b256f7fd3c85198dbd9ec38fd744c1c219010e24517fec9d499c89699a087822e20fb535d634dfc34f595acbba882cfd9ed72b19565d4a08fb37a277b8b1824895071b8fb"
+        }
+    ],
+    "portuguese": [
+        {
+            "mnemonic": "girino moeda minoria aliviar enrugar decalque toupeira berimbau duplo roupa apego separado pancada piedade massagem exato canudo sotaque hibernar possuir cozinha jornal vibrador gralha",
+            "address": "0x701a7d6a5bD108fD7aCA7C706fFD6d8931966F25",
+            "chainId": 11812,
+            "validatorPrivateKey": "72fdc62a31d8a17db238d181e3cf1256dde5749fc13df010d9478f176ea650b3",
+            "validatorPublicKey": "0x973d61f17ee8efd6c70bba737d2e5a14c308f1898f1f2431e0a2d9fd149213b822f5bac9e5e44fb88c478884ffe73380",
+            "validatorPop": "0x91eb0cb15604a9759a1f57cd553512a9b1534f989e27ca5dac70398564ace49e094c08e0c894147573c6f82abab8a1c50ecdcde910a785460b49ed90883cb2fc46e187621cee0d54c61481313dd9ec84d7a9a35fd31bb1c3769d47cf1bf375fb"
+        },
+        {
+            "mnemonic": "risada valores nadador mirtilo imenso enviado eleger laboral maxilar favorita hino fandango desbotar batedor beldade granada roseira beber mastigar haver derramar grampo pairar acetona",
+            "address": "0x311e37f7fff6A5aBda898bCEFe5BFC399A112D3f",
+            "chainId": 11812,
+            "validatorPrivateKey": "6937f1fa57aa359e9f10246317d2efc7a826b5fac22e70681dff94a11d4e87bc",
+            "validatorPublicKey": "0xb470bcfd5d5a020978cc690edc9805108eea9950fdac261c090855c08f55c9d070afdba44fefea5e06a67fcc1b6331b8",
+            "validatorPop": "0x973e3ac10de57b854ba9628228203084d8bf7999ac14f4715d62b4270a7e586c82856f30f83a9f9e7c3ce59a09eb667d06e8963d5452dd23003a92eb741167fbf163b103111d7c83c8037bbcb5b8dce636738829932701d275b60d976624f201"
+        },
+        {
+            "mnemonic": "dormente conhecer gengiva surtir reanimar cheque biombo fechado auditor criminal crer serra aliviar frustrar fardado curativo legado assunto idoso fruteira adequar albergue dobrador opcional",
+            "address": "0x72790c30d323d27716041a34e4f0a9fd993DdDFf",
+            "chainId": 11812,
+            "validatorPrivateKey": "00f2973b2dc35330eb854737958960852d9fef7be8739d8e6b4885d903cbf2ef",
+            "validatorPublicKey": "0x951c7dbd04866c7e20791d9f7052fcda108baeeec138bbcc006067e03bfa9b5d102f83ab82d2431563e54072dfed75b5",
+            "validatorPop": "0x83882abb827f4dfbb91682ad45ee65460e202cb6a07e82cee704d17d647e254577f9469a943e67afab80d739730c284713b38d3aead30e1c49838359dca3e6629634b7a3f00608cc6a3e9c52648f042c8a27a247a15895e7ef83f0f06a0185c5"
+        },
+        {
+            "mnemonic": "tremer empatia acomodar cachorro demolido engajado cabana tapar ilustrar filme vala afivelar tentar bezerro dorsal sedutor exclamar berlinda patamar suposto gordura talher policiar ramal",
+            "address": "0xD6643F6459Ef761d60E5b8ba376bA702eb26B57a",
+            "chainId": 11812,
+            "validatorPrivateKey": "66847392efb1784efced6d584512ba58619bad17e55a28da4b938f2c4578cdad",
+            "validatorPublicKey": "0x901ff1d332e78ab76e4f87a8bde22c3e4a843fbda95cfecdd1cc99544fec337e96eed34d9936953cfbc5edcc16d4f801",
+            "validatorPop": "0xb288bf88b05c7dae19c85ceef07b56ea22a041c1d2639fc13baf3aee673c2fbbb7262ffbece400424636328fffb0a1280268552ca45d09b93e071da953b2c1080ef53f13d1376cb4b2f9bace47eb66cd66e40e6a9d85d6ad206c01d90f3eab0b"
+        },
+        {
+            "mnemonic": "farofa nordeste sintonia educado legista esquerda joia velhice engraxar vogal vuvuzela sacudir operador pneu agiota muda espreita sarjeta empurrar iraniano apelido chamado pacote robalo",
+            "address": "0x1A57d2cf7DC28138A7D93B079D7F17e91A40BEE7",
+            "chainId": 11812,
+            "validatorPrivateKey": "07a391bc72c2ae7cef0df728819ebc24867b6dca64fe8e82a387265519dade2d",
+            "validatorPublicKey": "0xa9c523cf93936605db296344b003ae42d2060bc7fe4f86ee0ada9ebaa96d01cc20ef59b8f8db835c1a88de60d5da14e0",
+            "validatorPop": "0xb0bf0b2892aaece2e0ad81365b2a44c3975bb554b60d0639591116a9fa791fecdb094bbc4af4acde4498fc0d918888ee0b4b2a5d40e61394f46dd9a2404843bbd50ff162c3c19aaed4a46a719c7042e9be44df0bb05a2af88bbf762791df9fa5"
+        }
+    ],
+    "english": [
+        {
+            "mnemonic": "jealous flee math risk vacuum attack borrow merge suggest unique ankle amount section they secret symbol salon afford luxury mass adapt key impulse want",
+            "address": "0x4A42E44770e9AeBC34E6Fa4a792877fAA763db43",
+            "chainId": 11812,
+            "validatorPrivateKey": "3d351c7899a1f4b8d139e8adaef636c66de9f3cf54ed54bd9850327ca463f1f5",
+            "validatorPublicKey": "0x87c4f4ed39e8246ac0c51ea780740a26afc60d5981d07b3aaa06d4fa4a787099f40dc7c3da327bcf03af63e08dba6ccc",
+            "validatorPop": "0xb4531c727fd279155b610d3e869e660061fa438a45f2d52862a14b43bd70953541a53ac82539c22820d44cfbbd49d229099aeff28591b2f26bf94bcec4c115ef0558b0591515fa0458064fd8effdad8d21848e93d2e5b136f5da57c8b2d574a4"
+        },
+        {
+            "mnemonic": "half fabric screen husband razor shock wise gold goddess grain fence doctor two exercise school garage bone early example basket scale street nephew fold",
+            "address": "0x4C14d773B0416a4eE0E9f3cbB35F9C2155272970",
+            "chainId": 11812,
+            "validatorPrivateKey": "1359ccc2424a2b4e394f88ee8987c878bdf8b89dada2278d58e01ce06171485a",
+            "validatorPublicKey": "0xa4ac111ac569b2e1c17bdd7735b8887d6fb2a610c48576c27202238610fea48ecdb534b4a878542f06079be5cce0ea3e",
+            "validatorPop": "0x848aa21ad170ea280454eb207bf8add008e44711a418777c4f6972242b9c7a90213a01fceb5e0bdaa5dcbda8c020b686176b1fdc4ea1d2eb8b83c91ae8f02477b6db144bf78dbed3af8823673e6b9b70e9c2c0008c1e6fed9791ea2f929d8e45"
+        },
+        {
+            "mnemonic": "result culture regret fever dismiss trend diamond aware cage friend space swarm element obtain excess sight excite erosion pulp drill song fee review require",
+            "address": "0xC15cb4a38811f9951F989bB9c6D5f6C582979766",
+            "chainId": 11812,
+            "validatorPrivateKey": "6c62f6aa481a0daf69487778bf65ca0a1eece994f4157b2b8e9e8ca1fc85c6f6",
+            "validatorPublicKey": "0x96310e9e06b9ea9abe55178411590413989d45aad09a45d275c5c6ed3fff800f1ddcb5bdf1fb14f92caad7d807d701cf",
+            "validatorPop": "0x8f10c64c66da4f3db3d79606876760780be6cde5236cf2812e841fe2c94142ef6e3ad0f35e7c3f38d7adebfcfc28805117c3ecbdc1b60e3e23450432cdcf58bcf48edf5919f7b4582638278896045d4066888e5d40effb767060539425818a16"
+        },
+        {
+            "mnemonic": "exact relax wife school joke net delay arrange juice elephant lumber rebuild tip system govern price lawsuit bright infant pill design beyond lazy extend",
+            "address": "0xd0D85Ae3A7f2b33eb2a3C1BBD9c4dB672F011214",
+            "chainId": 11812,
+            "validatorPrivateKey": "597f1bd80e8727e9a18affa2e6c0ba21edbd3a9b35b175b723db908e85fa8e74",
+            "validatorPublicKey": "0x8be09c472df2f193b842e3047d233bfdeec64a0f8a29b5cb11fc9ea1be2fa1086303010819a11a0ef324fbca149e7ea6",
+            "validatorPop": "0x89e410b092b5396d557930ba4cad7d57d19bbe9f6cc309a39f921261b7122783be0c1d95dda5f53b9329331f8df945730ffe0994c2d0858a8e728cb141b7433adf2b79cab3065ec8fe617e6473ff2e56a81d241bf6ad07a10ed8153149b7ba62"
+        },
+        {
+            "mnemonic": "cry onion vapor witness able child cute alter audit warm easy charge siege day warrior reveal quit ski jump tent crucial awake weasel plug",
+            "address": "0x96f4d918A88E0eefc6c7948d013E55e1010978Cc",
+            "chainId": 11812,
+            "validatorPrivateKey": "2c000bb38572ef853e3216957d8bc5ff4acb4747607c04d1417c7703300ba087",
+            "validatorPublicKey": "0x80b223965be2165442c8c3a8c4dd0ef6aafd4518cd2bfe68923069d37dd5724b7e314576d5c4d8a16e5ff6830c3b84a8",
+            "validatorPop": "0xac915643c43e001d4e604c788f413b4647e5fac51f8db42e5283d440c4e38770a04487a00945a86302ab77b7cd082dc5015d0e1f03a74b4d337effda25cbee4321e1a7388d564fd07fa55fef323370345b2495fa7f34c677964abbe26cee844d"
+        }
+    ]
+}

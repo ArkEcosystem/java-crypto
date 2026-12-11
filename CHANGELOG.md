@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Added
 - Add Support for the Core BLS Public Key Registration Transaction Type
+- Add `BlsPublicKey.fromPassphrase` to derive Mainsail validator BLS public keys (Java 11+, optional `foundation.icon:blst-java` dependency)
 
 ## 1.0.0 - 2020-02-11
 

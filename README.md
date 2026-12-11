@@ -17,6 +17,16 @@
 
 You can find installation instructions and detailed instructions on how to use this package at the [dedicated documentation site](https://docs.ark.io/sdk/cryptography/java.html).
 
+### BLS Public Keys
+
+`BlsPublicKey.fromPassphrase` and the `BlsPublicKeyRegistrationBuilder` passphrase methods derive the same BLS public key as Mainsail does for a validator mnemonic. They need Java 11+ and the optional `foundation.icon:blst-java` dependency:
+
+```groovy
+implementation 'foundation.icon:blst-java:0.3.2'
+```
+
+Registering a BLS public key given as hex works on every supported Java version without it.
+
 ## Security
 
 If you discover a security vulnerability within this package, please send an e-mail to security@ark.io. All security vulnerabilities will be promptly addressed.

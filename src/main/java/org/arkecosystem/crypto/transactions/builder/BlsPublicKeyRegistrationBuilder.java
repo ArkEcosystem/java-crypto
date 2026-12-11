@@ -4,6 +4,7 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 import org.arkecosystem.crypto.enums.Fees;
 import org.arkecosystem.crypto.identities.Address;
+import org.arkecosystem.crypto.identities.BlsPublicKey;
 import org.arkecosystem.crypto.transactions.types.BlsPublicKeyRegistration;
 import org.arkecosystem.crypto.transactions.types.Transaction;
 
@@ -26,6 +27,24 @@ public class BlsPublicKeyRegistrationBuilder
     public BlsPublicKeyRegistrationBuilder oldBlsPublicKey(String oldBlsPublicKey) {
         this.transaction.asset.blsPublicKeyAsset.oldBlsPublicKey = normalize(oldBlsPublicKey);
         return this;
+    }
+
+    /**
+     * Register the BLS public key derived from a validator passphrase.
+     *
+     * @see BlsPublicKey#fromPassphrase(String)
+     */
+    public BlsPublicKeyRegistrationBuilder newBlsPassphrase(String passphrase) {
+        return newBlsPublicKey(BlsPublicKey.fromPassphrase(passphrase));
+    }
+
+    /**
+     * Replace the BLS public key derived from the previous validator passphrase.
+     *
+     * @see BlsPublicKey#fromPassphrase(String)
+     */
+    public BlsPublicKeyRegistrationBuilder oldBlsPassphrase(String passphrase) {
+        return oldBlsPublicKey(BlsPublicKey.fromPassphrase(passphrase));
     }
 
     @Override

@@ -18,6 +18,8 @@ import org.arkecosystem.crypto.transactions.Serializer;
 import org.arkecosystem.crypto.transactions.types.Transaction;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledForJreRange;
+import org.junit.jupiter.api.condition.JRE;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -131,6 +133,23 @@ class BlsPublicKeyRegistrationBuilderTest {
 
         assertThrows(IllegalArgumentException.class, () -> builder.newBlsPublicKey(null));
         assertThrows(IllegalArgumentException.class, () -> builder.oldBlsPublicKey(null));
+    }
+
+    @Test
+    @EnabledForJreRange(min = JRE.JAVA_11)
+    void buildsAKeyReplacementFromBlsPassphrases() {
+        Transaction actual =
+                new BlsPublicKeyRegistrationBuilder()
+                        .oldBlsPassphrase(
+                                "half fabric screen husband razor shock wise gold goddess grain fence doctor two exercise school garage bone early example basket scale street nephew fold")
+                        .newBlsPassphrase(
+                                "jealous flee math risk vacuum attack borrow merge suggest unique ankle amount section they secret symbol salon afford luxury mass adapt key impulse want")
+                        .nonce(1)
+                        .sign(PASSPHRASE)
+                        .transaction;
+
+        assertMatchesFixture(
+                "transactions/v2-schnorr/bls-public-key-registration-with-old-key-sign", actual);
     }
 
     @Test

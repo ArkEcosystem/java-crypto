@@ -1,0 +1,58 @@
+name: Dependencies
+
+on:
+    schedule:
+        - cron: "0 0 1 * *"
+    workflow_dispatch:
+
+jobs:
+    gradle:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    -   branch: develop
+                        prefix: chore
+                    -   branch: feat/mainsail
+                        prefix: chore(mainsail)
+
+        steps:
+            -   uses: actions/checkout@v7
+                with:
+                    ref: ${{ matrix.branch }}
+                    token: ${{ secrets.GH_TOKEN }}
+
+            -   name: Use Java Version 21
+                uses: actions/setup-java@v6
+                with:
+                    distribution: 'temurin'
+                    java-version: 21
+
+            # Run the script from the workflow's commit so it does not need to exist on each matrix branch
+            -   name: Update dependencies
+                run: |
+                    git fetch --depth=1 origin ${{ github.sha }}
+                    git show ${{ github.sha }}:.github/scripts/update_dependencies.py > "$RUNNER_TEMP/update_dependencies.py"
+                    python3 "$RUNNER_TEMP/update_dependencies.py"
+
+            -   name: Regenerate Gradle wrapper
+                run: ./gradlew wrapper
+
+            -   name: Create Pull Request
+                uses: peter-evans/create-pull-request@v8
+                with:
+                    token: ${{ secrets.GH_TOKEN }}
+                    base: ${{ matrix.branch }}
+                    add-paths: |
+                        build.gradle
+                        gradle/wrapper
+                        gradlew
+                        gradlew.bat
+                    commit-message: "${{ matrix.prefix }}: update dependencies"
+                    committer: GitHub <noreply@github.com>
+                    author: ${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>
+                    branch: chore/${{ matrix.branch }}/update-dependencies
+                    delete-branch: true
+                    title: "${{ matrix.prefix }}: update dependencies"
+                    draft: false

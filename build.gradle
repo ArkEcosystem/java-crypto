@@ -32,10 +32,16 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.15.0'
     implementation 'com.google.guava:guava:33.8.0-jre'
 
-    // Optional, only needed to derive BLS public keys from a passphrase (Java 11+)
-    blsImplementation 'foundation.icon:blst-java:0.3.2'
+    // Optional, only needed to derive BLS public keys from a passphrase (Java 11+).
+    // Its Gradle metadata requires Java 11, so request that for it alone, as the
+    // rest of the build targets Java 8 and BlsPublicKey only loads it on Java 11+.
+    blsImplementation('foundation.icon:blst-java:0.3.2') {
+        attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 11) }
+    }
 
-    testImplementation 'foundation.icon:blst-java:0.3.2'
+    testImplementation('foundation.icon:blst-java:0.3.2') {
+        attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 11) }
+    }
     testImplementation platform('org.junit:junit-bom:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'org.hamcrest:hamcrest:3.0'

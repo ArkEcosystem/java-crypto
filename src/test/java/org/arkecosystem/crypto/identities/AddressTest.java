@@ -1,6 +1,7 @@
 package org.arkecosystem.crypto.identities;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.arkecosystem.crypto.configuration.Network;
@@ -36,5 +37,11 @@ public class AddressTest {
     public void validate() {
         Network.set(new Devnet());
         assertTrue(Address.validate("D61mfSggzbvQgTUe6JhYKH2doHaqJ3Dyib"));
+    }
+
+    @Test
+    public void it_should_validate_against_the_given_network_version() {
+        assertTrue(Address.validate("D61mfSggzbvQgTUe6JhYKH2doHaqJ3Dyib", 30));
+        assertFalse(Address.validate("D61mfSggzbvQgTUe6JhYKH2doHaqJ3Dyib", 23));
     }
 }

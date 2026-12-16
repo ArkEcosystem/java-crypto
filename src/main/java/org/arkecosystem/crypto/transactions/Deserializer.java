@@ -2,6 +2,7 @@ package org.arkecosystem.crypto.transactions;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -93,11 +94,12 @@ public class Deserializer {
     }
 
     private void deserializeVendorField() {
-        int vendorFieldLength = this.buffer.get();
+        // Unsigned, vendor fields can be up to 255 bytes
+        int vendorFieldLength = this.buffer.get() & 0xFF;
         if (vendorFieldLength > 0) {
             byte[] vendorField = new byte[vendorFieldLength];
             this.buffer.get(vendorField);
-            transaction.vendorField = new String(vendorField);
+            transaction.vendorField = new String(vendorField, StandardCharsets.UTF_8);
         }
     }
 
@@ -114,16 +116,15 @@ public class Deserializer {
     }
 
     private void deserializeEcdsa() {
-        if (buffer.remaining() != 0) {
-            int signatureLength = currentSignatureLength();
-            byte[] signatureBuffer = new byte[signatureLength];
-            this.buffer.get(signatureBuffer);
-            this.transaction.signature = Hex.encode(signatureBuffer);
-        }
+        // Only reached when detectSchnorr() is false, which needs at least one byte left
+        int signatureLength = currentSignatureLength();
+        byte[] signatureBuffer = new byte[signatureLength];
+        this.buffer.get(signatureBuffer);
+        this.transaction.signature = Hex.encode(signatureBuffer);
 
         if (buffer.remaining() != 0) {
-            int signatureLength = currentSignatureLength();
-            byte[] signatureBuffer = new byte[signatureLength];
+            signatureLength = currentSignatureLength();
+            signatureBuffer = new byte[signatureLength];
             this.buffer.get(signatureBuffer);
             this.transaction.secondSignature = Hex.encode(signatureBuffer);
         }

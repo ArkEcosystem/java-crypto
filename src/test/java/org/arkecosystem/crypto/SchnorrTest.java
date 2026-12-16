@@ -139,4 +139,34 @@ class SchnorrTest {
                         });
         assertEquals("The signature must be a 64-byte array.", thrown.getMessage());
     }
+
+    @Test
+    public void it_should_return_the_other_point_when_a_point_is_malformed() {
+        BigInteger[] point = {BigInteger.ONE, BigInteger.valueOf(2)};
+
+        assertEquals(point, Schnorr.addPoint(new BigInteger[0], point));
+        assertEquals(point, Schnorr.addPoint(point, new BigInteger[0]));
+    }
+
+    @Test
+    public void it_should_not_sign_with_a_secret_key_above_n_minus_one() {
+        byte[] message =
+                Schnorr.hexStringToByteArray(
+                        "243F6A8885A308D313198A2E03707344A4093822299F31D0082EFA98EC4E6C89");
+
+        Exception thrown =
+                Assertions.assertThrows(
+                        RuntimeException.class, () -> Schnorr.schnorrSign(message, Schnorr.n));
+        assertEquals("The secret key must be an integer in the range 1..n-1.", thrown.getMessage());
+    }
+
+    @Test
+    public void it_should_reject_a_zero_nonce() {
+        Exception thrown =
+                Assertions.assertThrows(
+                        RuntimeException.class, () -> Schnorr.requireNonZeroNonce(BigInteger.ZERO));
+        assertEquals(
+                "Failure. This happens only with negligible probability.", thrown.getMessage());
+        assertEquals(BigInteger.ONE, Schnorr.requireNonZeroNonce(BigInteger.ONE));
+    }
 }

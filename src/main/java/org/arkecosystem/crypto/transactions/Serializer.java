@@ -2,6 +2,7 @@ package org.arkecosystem.crypto.transactions;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import org.arkecosystem.crypto.configuration.Network;
 import org.arkecosystem.crypto.encoding.Hex;
 import org.arkecosystem.crypto.transactions.types.Transaction;
@@ -85,16 +86,17 @@ public class Serializer {
 
         if (this.transaction.hasVendorField()) {
             if (this.transaction.vendorField != null && !this.transaction.vendorField.equals("")) {
-                int vendorFieldLength = this.transaction.vendorField.length();
-                buffer = ByteBuffer.allocate(vendorFieldLength + 1);
-                buffer.put((byte) vendorFieldLength);
-                buffer.put(this.transaction.vendorField.getBytes());
+                byte[] vendorFieldBytes =
+                        this.transaction.vendorField.getBytes(StandardCharsets.UTF_8);
+                buffer = ByteBuffer.allocate(vendorFieldBytes.length + 1);
+                buffer.put((byte) vendorFieldBytes.length);
+                buffer.put(vendorFieldBytes);
             } else if (this.transaction.vendorFieldHex != null
                     && !this.transaction.vendorFieldHex.isEmpty()) {
-                int vendorFieldHexLength = this.transaction.vendorFieldHex.length();
-                buffer = ByteBuffer.allocate(vendorFieldHexLength + 1);
-                buffer.put((byte) (vendorFieldHexLength / 2));
-                buffer.put(Hex.decode(this.transaction.vendorFieldHex));
+                byte[] vendorFieldBytes = Hex.decode(this.transaction.vendorFieldHex);
+                buffer = ByteBuffer.allocate(vendorFieldBytes.length + 1);
+                buffer.put((byte) vendorFieldBytes.length);
+                buffer.put(vendorFieldBytes);
             } else {
                 buffer.put((byte) 0x00);
             }

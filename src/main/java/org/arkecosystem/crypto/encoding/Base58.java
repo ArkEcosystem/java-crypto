@@ -2,7 +2,10 @@ package org.arkecosystem.crypto.encoding;
 
 import org.bitcoinj.base.Sha256Hash;
 
-public class Base58 {
+public final class Base58 {
+
+    private Base58() {}
+
     public static String encodeChecked(byte[] value) {
         String checksum = Hex.encode(Sha256Hash.hashTwice(value)).substring(0, 8);
         String recipient = Hex.encode(value);

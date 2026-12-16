@@ -9,9 +9,11 @@ import org.bouncycastle.crypto.digests.SHA512Digest;
 import org.bouncycastle.crypto.generators.PKCS5S2ParametersGenerator;
 import org.bouncycastle.crypto.params.KeyParameter;
 
-public class BlsPublicKey {
+public final class BlsPublicKey {
     // Word counts accepted by Mainsail's BLS key derivation (@scure/bip39)
     private static final List<Integer> MNEMONIC_WORD_COUNTS = Arrays.asList(12, 15, 18, 21, 24);
+
+    private BlsPublicKey() {}
 
     /**
      * Derive the BLS public key that Mainsail derives for a validator passphrase: BIP39 seed,

@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.arkecosystem.crypto.enums.ContractAbiType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.web3j.utils.Numeric;
@@ -223,6 +224,183 @@ class AbiDecoderTest {
         Exception thrown = assertThrows(Exception.class, () -> decoder.decodeError(voteSelector));
 
         assertEquals("Function selector not found in ABI: " + voteSelector, thrown.getMessage());
+    }
+
+    @Test
+    void it_should_throw_when_there_is_no_data_for_the_parameters() {
+        Exception thrown =
+                assertThrows(Exception.class, () -> decoder.decodeFunctionData("0x6dd7d8ea"));
+
+        assertEquals("No data to decode", thrown.getMessage());
+    }
+
+    @Test
+    void it_should_decode_bools_from_a_custom_abi() throws Exception {
+        Map<String, Object> decoded =
+                customDecoder()
+                        .decodeFunctionData(
+                                customEncoder().encodeFunctionCall("setFlag", List.of(true)));
+
+        assertEquals("setFlag", decoded.get("functionName"));
+        assertEquals(List.of(true), decoded.get("args"));
+    }
+
+    @Test
+    void it_should_decode_fixed_size_bytes_from_a_custom_abi() throws Exception {
+        String value = "0x" + "ab".repeat(32);
+
+        Map<String, Object> decoded =
+                customDecoder()
+                        .decodeFunctionData(
+                                customEncoder()
+                                        .encodeFunctionCall("setFixedBytes", List.of(value)));
+
+        assertEquals(List.of(value), decoded.get("args"));
+    }
+
+    @Test
+    void it_should_decode_fixed_size_arrays_from_a_custom_abi() throws Exception {
+        Map<String, Object> decoded =
+                customDecoder()
+                        .decodeFunctionData(
+                                customEncoder()
+                                        .encodeFunctionCall(
+                                                "setFixedNumbers", List.of(List.of(1, 2))));
+
+        assertEquals(List.of(List.of("1", "2")), decoded.get("args"));
+    }
+
+    @Test
+    void it_should_decode_static_tuples_from_a_custom_abi() throws Exception {
+        Map<String, Object> entry = new HashMap<>();
+        entry.put("account", "0x512F366D524157BcF734546eB29a6d687B762255");
+        entry.put("amount", 7);
+
+        Map<String, Object> decoded =
+                customDecoder()
+                        .decodeFunctionData(
+                                customEncoder()
+                                        .encodeFunctionCall("setStaticTuple", List.of(entry)));
+
+        Map<String, Object> expected = new HashMap<>();
+        expected.put("account", "0x512F366D524157BcF734546eB29a6d687B762255");
+        expected.put("amount", "7");
+        assertEquals(List.of(expected), decoded.get("args"));
+    }
+
+    @Test
+    void it_should_decode_with_the_same_decoder_more_than_once() throws Exception {
+        AbiDecoder multipaymentDecoder = new AbiDecoder(ContractAbiType.MULTIPAYMENT);
+        String payload =
+                TransactionEncoder.multiPayment(
+                        List.of("0x512F366D524157BcF734546eB29a6d687B762255"),
+                        List.of(BigInteger.ONE));
+
+        Map<String, Object> first = multipaymentDecoder.decodeFunctionData(payload);
+        Map<String, Object> second = multipaymentDecoder.decodeFunctionData(payload);
+
+        assertEquals(first, second);
+    }
+
+    @Test
+    void it_should_decode_a_non_ascii_string() throws Exception {
+        assertEquals(List.of("h\u00e9llo"), roundTrip("setName", "h\u00e9llo"));
+    }
+
+    @Test
+    void it_should_decode_a_dynamic_tuple() throws Exception {
+        Map<String, Object> entry = new HashMap<>();
+        entry.put("name", "ark");
+        entry.put("amount", 1);
+
+        Map<String, Object> expected = new HashMap<>();
+        expected.put("name", "ark");
+        expected.put("amount", "1");
+        assertEquals(List.of(expected), roundTrip("setDynamicTuple", entry));
+    }
+
+    @Test
+    void it_should_decode_fixed_and_dynamic_size_arrays_of_strings() throws Exception {
+        assertEquals(List.of(List.of("a", "b")), roundTrip("setFixedNames", List.of("a", "b")));
+        assertEquals(
+                List.of(List.of("a", "bc", "")), roundTrip("setNames", List.of("a", "bc", "")));
+    }
+
+    @Test
+    void it_should_decode_an_array_of_tuples() throws Exception {
+        Map<String, Object> entry = new HashMap<>();
+        entry.put("account", "0x512F366D524157BcF734546eB29a6d687B762255");
+        entry.put("amount", 7);
+
+        Map<String, Object> expected = new HashMap<>();
+        expected.put("account", "0x512F366D524157BcF734546eB29a6d687B762255");
+        expected.put("amount", "7");
+        assertEquals(
+                List.of(List.of(expected, expected)),
+                roundTrip("setEntries", List.of(entry, entry)));
+    }
+
+    @Test
+    void it_should_decode_values_after_a_fixed_size_array_or_static_tuple() throws Exception {
+        Map<String, Object> entry = new HashMap<>();
+        entry.put("account", "0x512F366D524157BcF734546eB29a6d687B762255");
+        entry.put("amount", 7);
+
+        List<Object> numbers =
+                decode(
+                        customEncoder()
+                                .encodeFunctionCall(
+                                        "setFixedNumbersAndFlag", List.of(List.of(1, 2), false)));
+        List<Object> tuple =
+                decode(
+                        customEncoder()
+                                .encodeFunctionCall(
+                                        "setStaticTupleAndFlag", List.of(entry, false)));
+
+        // A misread would land on a non-zero word and decode as true
+        assertEquals(false, numbers.get(1));
+        assertEquals(false, tuple.get(1));
+    }
+
+    @Test
+    void it_should_throw_when_an_array_length_is_larger_than_the_data() {
+        String payload =
+                stripSelector("setNames(string[])")
+                        + "0000000000000000000000000000000000000000000000000000000000000020"
+                        + "000000000000000000000000000000000000000000000000000000007fffffff";
+
+        Exception thrown =
+                assertThrows(Exception.class, () -> customDecoder().decodeFunctionData(payload));
+
+        assertEquals("Array length exceeds the data: 2147483647", thrown.getMessage());
+    }
+
+    @Test
+    void it_should_throw_for_an_unsupported_type() {
+        String selector = stripSelector("setUnsupported(fixed128x18)");
+
+        Exception thrown =
+                assertThrows(
+                        Exception.class,
+                        () -> customDecoder().decodeFunctionData(selector + "0".repeat(64)));
+
+        assertEquals("Unsupported type: fixed128x18", thrown.getMessage());
+    }
+
+    private static List<Object> roundTrip(String function, Object value) throws Exception {
+        return decode(customEncoder().encodeFunctionCall(function, List.of(value)));
+    }
+
+    private static List<Object> decode(String payload) throws Exception {
+        return (List<Object>) customDecoder().decodeFunctionData(payload).get("args");
+    }
+
+    private static AbiDecoder customDecoder() throws Exception {
+        return new AbiDecoder(ContractAbiType.CUSTOM, "abi/test-types.json");
+    }
+
+    private static AbiEncoder customEncoder() throws Exception {
+        return new AbiEncoder(ContractAbiType.CUSTOM, "abi/test-types.json");
     }
 
     private String stripSelector(String signature) {

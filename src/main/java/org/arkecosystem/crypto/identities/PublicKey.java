@@ -6,7 +6,10 @@ import org.arkecosystem.crypto.encoding.Hex;
 import org.bitcoinj.base.Sha256Hash;
 import org.bitcoinj.crypto.ECKey;
 
-public class PublicKey {
+public final class PublicKey {
+
+    private PublicKey() {}
+
     public static String fromPassphrase(String passphrase) {
         return PrivateKey.fromPassphrase(passphrase).getPublicKeyAsHex();
     }

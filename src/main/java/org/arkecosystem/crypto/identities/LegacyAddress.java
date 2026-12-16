@@ -6,7 +6,10 @@ import org.arkecosystem.crypto.encoding.Hex;
 import org.bitcoinj.crypto.ECKey;
 import org.bouncycastle.crypto.digests.RIPEMD160Digest;
 
-public class LegacyAddress {
+public final class LegacyAddress {
+
+    private LegacyAddress() {}
+
     public static String fromPassphrase(String passphrase, int pubKeyHash) {
         ECKey privateKey = PrivateKey.fromPassphrase(passphrase);
         return fromPrivateKey(privateKey, pubKeyHash);

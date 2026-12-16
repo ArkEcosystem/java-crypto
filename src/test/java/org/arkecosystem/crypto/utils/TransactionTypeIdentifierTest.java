@@ -2,14 +2,21 @@ package org.arkecosystem.crypto.utils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.math.BigInteger;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import org.arkecosystem.crypto.enums.AbiFunction;
 import org.arkecosystem.crypto.enums.ContractAbiType;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class TransactionTypeIdentifierTest {
 
@@ -137,5 +144,37 @@ class TransactionTypeIdentifierTest {
     void matching_is_case_insensitive() {
         assertTrue(TransactionTypeIdentifier.isVote(VOTE.toUpperCase()));
         assertTrue(TransactionTypeIdentifier.isVote("0x" + VOTE.toUpperCase()));
+    }
+
+    @Test
+    void it_should_not_identify_a_null_payload() {
+        assertFalse(TransactionTypeIdentifier.isVote(null));
+    }
+
+    @Test
+    void it_should_not_identify_other_token_functions_as_a_token_transfer() {
+        String approve =
+                TransactionEncoder.encode(
+                        ContractAbiType.TOKEN,
+                        AbiFunction.APPROVE,
+                        Arrays.asList(
+                                "0x512F366D524157BcF734546eB29a6d687B762255", BigInteger.ONE));
+
+        assertFalse(TransactionTypeIdentifier.isTokenTransfer(approve));
+    }
+
+    @Test
+    void it_should_throw_when_method_identifiers_cannot_be_loaded(@TempDir Path tempDir)
+            throws IOException {
+        Path file = tempDir.resolve("malformed.json");
+        Files.writeString(file, "{\"abi\":[");
+
+        UncheckedIOException error =
+                assertThrows(
+                        UncheckedIOException.class,
+                        () ->
+                                TransactionTypeIdentifier.methodIdentifiers(
+                                        ContractAbiType.CUSTOM, file.toString()));
+        assertEquals("Unable to load method identifiers", error.getMessage());
     }
 }

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.IOException;
 import org.arkecosystem.crypto.configuration.Network;
+import org.arkecosystem.crypto.encoding.Base58;
 import org.arkecosystem.crypto.networks.Devnet;
 import org.arkecosystem.crypto.networks.Mainnet;
 import org.junit.jupiter.api.AfterEach;
@@ -94,5 +95,14 @@ public class PrivateKeyTest {
         } finally {
             Network.set(new Devnet());
         }
+    }
+
+    @Test
+    public void it_should_reject_a_wif_payload_that_is_too_short() {
+        String wif = Base58.encodeChecked(new byte[] {(byte) 170, 1});
+
+        IllegalArgumentException error =
+                assertThrows(IllegalArgumentException.class, () -> PrivateKey.fromWif(wif));
+        assertEquals("Invalid WIF: payload too short.", error.getMessage());
     }
 }

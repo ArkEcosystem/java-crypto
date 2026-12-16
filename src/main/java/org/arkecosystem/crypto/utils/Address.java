@@ -4,7 +4,9 @@ import java.nio.ByteBuffer;
 import org.bouncycastle.util.encoders.Hex;
 import org.web3j.crypto.Keys;
 
-public class Address {
+public final class Address {
+
+    private Address() {}
 
     /**
      * Validate the given address.

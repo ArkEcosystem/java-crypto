@@ -15,7 +15,9 @@ import supranational.blst.P1;
 import supranational.blst.P2;
 import supranational.blst.SecretKey;
 
-public class ProofOfPossession {
+public final class ProofOfPossession {
+
+    private ProofOfPossession() {}
 
     private static final String POP_DST = "MAINSAIL_BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_";
 

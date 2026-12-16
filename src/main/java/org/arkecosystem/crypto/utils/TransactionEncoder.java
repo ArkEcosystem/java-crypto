@@ -46,7 +46,7 @@ public final class TransactionEncoder {
         return encode(
                 ContractAbiType.CONSENSUS,
                 AbiFunction.VALIDATOR_REGISTRATION,
-                Arrays.asList(addHexPrefix(Hex.encode(pop.pk)), addHexPrefix(Hex.encode(pop.pop))));
+                Arrays.asList("0x" + Hex.encode(pop.pk), "0x" + Hex.encode(pop.pop)));
     }
 
     public static String validatorResignation() {
@@ -62,7 +62,7 @@ public final class TransactionEncoder {
         return encode(
                 ContractAbiType.CONSENSUS,
                 AbiFunction.UPDATE_VALIDATOR,
-                Arrays.asList(addHexPrefix(Hex.encode(pop.pk)), addHexPrefix(Hex.encode(pop.pop))));
+                Arrays.asList("0x" + Hex.encode(pop.pk), "0x" + Hex.encode(pop.pop)));
     }
 
     public static String vote(String voteAddress) {
@@ -76,16 +76,12 @@ public final class TransactionEncoder {
         return encode(ContractAbiType.CONSENSUS, AbiFunction.UNVOTE, Collections.emptyList());
     }
 
-    private static String encode(ContractAbiType type, AbiFunction function, List<Object> args) {
+    public static String encode(ContractAbiType type, AbiFunction function, List<Object> args) {
         try {
             return new AbiEncoder(type).encodeFunctionCall(function.toString(), args);
         } catch (Exception e) {
             throw new RuntimeException(
                     "Error encoding " + function + " against " + type + " ABI", e);
         }
-    }
-
-    private static String addHexPrefix(String value) {
-        return value.startsWith("0x") ? value : "0x" + value;
     }
 }

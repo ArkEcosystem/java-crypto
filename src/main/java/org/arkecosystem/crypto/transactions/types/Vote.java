@@ -1,10 +1,8 @@
 package org.arkecosystem.crypto.transactions.types;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import org.arkecosystem.crypto.enums.AbiFunction;
-import org.arkecosystem.crypto.utils.AbiEncoder;
+import org.arkecosystem.crypto.utils.TransactionEncoder;
 
 public class Vote extends AbstractTransaction {
     public Vote() {
@@ -28,13 +26,6 @@ public class Vote extends AbstractTransaction {
             return "";
         }
 
-        List<Object> args = new ArrayList<>();
-        args.add(this.vote);
-
-        try {
-            return new AbiEncoder().encodeFunctionCall(AbiFunction.VOTE.toString(), args);
-        } catch (Exception e) {
-            throw new RuntimeException("Error encoding function call", e);
-        }
+        return TransactionEncoder.vote(this.vote);
     }
 }

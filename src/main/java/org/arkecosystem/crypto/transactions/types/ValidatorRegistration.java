@@ -1,10 +1,11 @@
 package org.arkecosystem.crypto.transactions.types;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import org.arkecosystem.crypto.enums.AbiFunction;
-import org.arkecosystem.crypto.utils.AbiEncoder;
+import org.arkecosystem.crypto.enums.ContractAbiType;
+import org.arkecosystem.crypto.utils.TransactionEncoder;
 
 public class ValidatorRegistration extends AbstractTransaction {
     public ValidatorRegistration() {
@@ -30,15 +31,9 @@ public class ValidatorRegistration extends AbstractTransaction {
             return "";
         }
 
-        List<Object> args = new ArrayList<>();
-        args.add("0x" + this.validatorPublicKey);
-        args.add("0x" + this.validatorProof);
-
-        try {
-            return new AbiEncoder()
-                    .encodeFunctionCall(AbiFunction.VALIDATOR_REGISTRATION.toString(), args);
-        } catch (Exception e) {
-            throw new RuntimeException("Error encoding function call", e);
-        }
+        return TransactionEncoder.encode(
+                ContractAbiType.CONSENSUS,
+                AbiFunction.VALIDATOR_REGISTRATION,
+                Arrays.asList("0x" + this.validatorPublicKey, "0x" + this.validatorProof));
     }
 }

@@ -87,13 +87,13 @@ public class Deserializer {
 
     private AbstractTransaction guessTransactionFromTransactionData(
             AbstractTransaction transactionData) {
-        String payload = transactionData.data != null ? transactionData.data : "";
+        String payload = transactionData.data;
 
         if (TransactionTypeIdentifier.isMultiPayment(payload)) {
             return new Multipayment(transactionData.toHashMap());
         }
 
-        if (!"0".equals(transactionData.value) && !"".equals(transactionData.value)) {
+        if (!"0".equals(transactionData.value)) {
             return new Transfer();
         }
 

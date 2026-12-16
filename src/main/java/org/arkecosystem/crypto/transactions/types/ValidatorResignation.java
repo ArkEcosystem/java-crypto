@@ -1,8 +1,7 @@
 package org.arkecosystem.crypto.transactions.types;
 
 import java.util.Map;
-import org.arkecosystem.crypto.enums.AbiFunction;
-import org.arkecosystem.crypto.utils.AbiEncoder;
+import org.arkecosystem.crypto.utils.TransactionEncoder;
 
 public class ValidatorResignation extends AbstractTransaction {
     public ValidatorResignation() {
@@ -15,11 +14,6 @@ public class ValidatorResignation extends AbstractTransaction {
 
     @Override
     public String getPayload() {
-        try {
-            return new AbiEncoder()
-                    .encodeFunctionCall(AbiFunction.VALIDATOR_RESIGNATION.toString());
-        } catch (Exception e) {
-            throw new RuntimeException("Error encoding function call", e);
-        }
+        return TransactionEncoder.validatorResignation();
     }
 }

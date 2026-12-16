@@ -8,7 +8,7 @@ import org.arkecosystem.crypto.enums.ContractAbiType;
 import org.arkecosystem.crypto.enums.ContractAddresses;
 import org.arkecosystem.crypto.transactions.types.AbstractTransaction;
 import org.arkecosystem.crypto.transactions.types.EvmCall;
-import org.arkecosystem.crypto.utils.AbiEncoder;
+import org.arkecosystem.crypto.utils.TransactionEncoder;
 
 public class BatchTransferBuilder extends AbstractTransactionBuilder<BatchTransferBuilder> {
     private String tokenAddress;
@@ -51,15 +51,11 @@ public class BatchTransferBuilder extends AbstractTransactionBuilder<BatchTransf
         args.add(new ArrayList<Object>(this.recipients));
         args.add(new ArrayList<Object>(this.amounts));
 
-        try {
-            String payload =
-                    new AbiEncoder(ContractAbiType.ERC20BATCH_TRANSFER)
-                            .encodeFunctionCall(AbiFunction.BATCH_TRANSFER_FROM.toString(), args);
+        String payload =
+                TransactionEncoder.encode(
+                        ContractAbiType.ERC20BATCH_TRANSFER, AbiFunction.BATCH_TRANSFER_FROM, args);
 
-            this.transaction.data = payload.replaceFirst("^0x", "");
-        } catch (Exception e) {
-            throw new RuntimeException("Error encoding batch transfer", e);
-        }
+        this.transaction.data = payload.replaceFirst("^0x", "");
     }
 
     @Override

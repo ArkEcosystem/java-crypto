@@ -1,5 +1,6 @@
 package org.arkecosystem.crypto.identities;
 
+import java.util.Arrays;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -49,5 +50,25 @@ public class PublicKeyTest {
         byte[] message = new byte[32];
         Assertions.assertThrows(
                 IllegalArgumentException.class, () -> PublicKey.recover(message, new byte[64]));
+    }
+
+    @Test
+    public void it_should_reject_a_missing_signature() {
+        Assertions.assertThrows(
+                IllegalArgumentException.class, () -> PublicKey.recover(new byte[32], null));
+    }
+
+    @Test
+    public void it_should_throw_when_no_public_key_can_be_recovered() {
+        // With recId 2 the R x-coordinate is r + n, which is past the field prime for this r
+        byte[] signature = new byte[65];
+        Arrays.fill(signature, 0, 32, (byte) 0xff);
+        signature[63] = 1;
+        signature[64] = 2;
+
+        RuntimeException error =
+                Assertions.assertThrows(
+                        RuntimeException.class, () -> PublicKey.recover(new byte[32], signature));
+        Assertions.assertEquals("Could not recover public key from signature.", error.getMessage());
     }
 }

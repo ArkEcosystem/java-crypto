@@ -1,0 +1,6 @@
+{
+    "abi": [
+        {"type": "event", "name": "FlagSet", "inputs": [{"name": "flag", "type": "bool"}]},
+        {"type": "function", "name": "setFlag", "inputs": [{"name": "flag", "type": "bool"}]}
+    ]
+}

@@ -80,9 +80,23 @@ public abstract class AbiBase {
         List<Map<String, Object>> inputs = (List<Map<String, Object>>) abiItem.get("inputs");
         List<String> types = new ArrayList<>();
         for (Map<String, Object> input : inputs) {
-            types.add((String) input.get("type"));
+            types.add(canonicalType(input));
         }
         return name + "(" + String.join(",", types) + ")";
+    }
+
+    // Tuples are written as their component types, e.g. "tuple[]" becomes "(address,uint256)[]"
+    private static String canonicalType(Map<String, Object> param) {
+        String type = (String) param.get("type");
+        if (!type.startsWith("tuple")) {
+            return type;
+        }
+
+        List<String> types = new ArrayList<>();
+        for (Map<String, Object> component : (List<Map<String, Object>>) param.get("components")) {
+            types.add(canonicalType(component));
+        }
+        return "(" + String.join(",", types) + ")" + type.substring("tuple".length());
     }
 
     protected String toFunctionSelector(Map<String, Object> abiItem) {
@@ -103,26 +117,20 @@ public abstract class AbiBase {
     }
 
     protected static String contractAbiPath(ContractAbiType type, String path) {
-        switch (type) {
-            case CONSENSUS:
-                return "Abi.Consensus.json";
-            case MULTIPAYMENT:
-                return "Abi.Multipayment.json";
-            case USERNAMES:
-                return "Abi.Usernames.json";
-            case ERC20BATCH_TRANSFER:
-                return "Abi.ERC20BatchTransfer.json";
-            case TOKEN:
-                return "Abi.Token.json";
-            case CUSTOM:
+        return switch (type) {
+            case CONSENSUS -> "Abi.Consensus.json";
+            case MULTIPAYMENT -> "Abi.Multipayment.json";
+            case USERNAMES -> "Abi.Usernames.json";
+            case ERC20BATCH_TRANSFER -> "Abi.ERC20BatchTransfer.json";
+            case TOKEN -> "Abi.Token.json";
+            case CUSTOM -> {
                 if (path == null || path.isEmpty()) {
                     throw new IllegalArgumentException(
                             "A non-empty path must be provided when using ContractAbiType.CUSTOM.");
                 }
-                return path;
-            default:
-                throw new IllegalArgumentException("Unhandled ContractAbiType: " + type.name());
-        }
+                yield path;
+            }
+        };
     }
 
     private static Map<String, Object> loadAbiJson(String path) throws IOException {

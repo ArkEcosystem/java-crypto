@@ -3,7 +3,9 @@ package org.arkecosystem.crypto.utils;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RlpDecoder {
+public final class RlpDecoder {
+
+    private RlpDecoder() {}
 
     public static List<byte[]> decode(byte[] input) {
         List<byte[]> result = new ArrayList<>();

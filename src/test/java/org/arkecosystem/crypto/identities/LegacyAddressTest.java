@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.arkecosystem.crypto.encoding.Base58;
 import org.bitcoinj.crypto.ECKey;
 import org.junit.jupiter.api.Test;
 
@@ -52,5 +53,12 @@ public class LegacyAddressTest {
     @Test
     public void validateFailsWithDecodingError() {
         assertFalse(LegacyAddress.validate("invalid", PUB_KEY_HASH));
+    }
+
+    @Test
+    void it_should_not_validate_a_payload_that_is_not_21_bytes() {
+        String address = Base58.encodeChecked(new byte[20]);
+
+        assertFalse(LegacyAddress.validate(address, 0));
     }
 }

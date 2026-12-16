@@ -92,6 +92,18 @@ jacocoTestReport {
 jacocoTestCoverageVerification {
     dependsOn test
 
+    // blst-java needs Java 11+, so BLS key derivation cannot run on older JDKs.
+    // These classes are still held to 100% coverage by the Java 11+ runs.
+    if (testJavaVersion.isPresent() && testJavaVersion.get().toInteger() < 11) {
+        classDirectories.setFrom(sourceSets.main.output.classesDirs.collect { dir ->
+            fileTree(dir) {
+                exclude 'org/arkecosystem/crypto/identities/BlsPublicKey.class',
+                        'org/arkecosystem/crypto/identities/BlstKeyDerivation.class',
+                        'org/arkecosystem/crypto/transactions/builder/BlsPublicKeyRegistrationBuilder.class'
+            }
+        })
+    }
+
     violationRules {
         rule {
             ['INSTRUCTION', 'BRANCH', 'LINE', 'METHOD', 'CLASS'].each { metric ->

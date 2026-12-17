@@ -1,7 +1,7 @@
 name: Publish package to the Maven Central Repository
 on:
-    release:
-        types: [created]
+    workflow_dispatch:
+
     push:
         branches:
             - "master"
@@ -9,13 +9,13 @@ on:
 
 jobs:
     publish:
-        if: "contains(github.event.head_commit.message, 'release:')"
+        # Only run if commit message starts with 'release:'
+        if: startsWith(github.event.head_commit.message, 'release:') || github.event_name == 'workflow_dispatch'
 
         runs-on: ubuntu-latest
 
         permissions:
             contents: read
-            packages: write
 
         steps:
             - uses: actions/checkout@v7
@@ -26,10 +26,11 @@ jobs:
                   java-version: '21'
                   distribution: 'temurin'
 
+            # Uploads to the Central Portal, waits for validation, then releases to Maven Central
             - name: Publish to the Maven Central Repository
-              run: ./gradlew publish
+              run: ./gradlew publishAndReleaseToMavenCentral
               env:
-                  ORG_GRADLE_PROJECT_signingKey: ${{ secrets.GPG_SIGNING_KEY }}
-                  ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.GPG_SIGNING_PASSWORD }}
-                  MAVEN_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-                  MAVEN_PASSWORD: ${{ secrets.OSSRH_TOKEN }}
+                  ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_SIGNING_KEY }}
+                  ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.GPG_SIGNING_PASSWORD }}
+                  ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+                  ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_TOKEN }}

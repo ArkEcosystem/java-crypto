@@ -15,6 +15,7 @@ public class TransactionAsset {
     public HtlcLockAsset htlcLockAsset = new HtlcLockAsset();
     public HtlcClaimAsset htlcClaimAsset = new HtlcClaimAsset();
     public HtlcRefundAsset htlcRefundAsset = new HtlcRefundAsset();
+    public BlsPublicKeyAsset blsPublicKeyAsset = new BlsPublicKeyAsset();
     public HashMap<String, Object> customAsset = new HashMap<>();
 
     public static class Signature {
@@ -66,5 +67,10 @@ public class TransactionAsset {
 
     public static class HtlcRefundAsset {
         public String lockTransactionId;
+    }
+
+    public static class BlsPublicKeyAsset {
+        public String oldBlsPublicKey;
+        public String newBlsPublicKey;
     }
 }

@@ -27,14 +27,15 @@ jobs:
                     distribution: 'temurin'
                     java-version: 21
 
+            # A key per job: only the first job to finish saves a key, and the jobs resolve different dependencies
             -   name: Cache dependencies
                 uses: actions/cache@v6
                 with:
                     path: |
                         ~/.gradle/caches
                         ~/.gradle/wrapper
-                    key: dependencies-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-                    restore-keys: dependencies-gradle-
+                    key: format-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+                    restore-keys: format-gradle-
 
             -   name: Format code
                 run: ./gradlew formatCode
@@ -75,14 +76,15 @@ jobs:
                     distribution: 'temurin'
                     java-version: 21
 
+            # A key per job: only the first job to finish saves a key, and the jobs resolve different dependencies
             -   name: Cache dependencies
                 uses: actions/cache@v6
                 with:
                     path: |
                         ~/.gradle/caches
                         ~/.gradle/wrapper
-                    key: dependencies-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-                    restore-keys: dependencies-gradle-
+                    key: unit-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+                    restore-keys: unit-gradle-
 
             -   name: Install
                 run: ./gradlew dependencies

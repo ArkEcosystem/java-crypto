@@ -14,6 +14,16 @@ repositories {
     mavenCentral()
 }
 
+java {
+    withJavadocJar()
+    withSourcesJar()
+
+    // Published as an optional dependency, see BlsPublicKey.fromPassphrase
+    registerFeature('bls') {
+        usingSourceSet(sourceSets.main)
+    }
+}
+
 dependencies {
     // api as ECKey is part of the public API (e.g. PrivateKey.fromPassphrase)
     api 'org.bitcoinj:bitcoinj-core:0.17.1'
@@ -22,17 +32,22 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.15.0'
     implementation 'com.google.guava:guava:33.8.0-jre'
 
+    // Optional, only needed to derive BLS public keys from a passphrase (Java 11+).
+    // Its Gradle metadata requires Java 11, so request that for it alone, as the
+    // rest of the build targets Java 8 and BlsPublicKey only loads it on Java 11+.
+    blsImplementation('foundation.icon:blst-java:0.3.2') {
+        attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 11) }
+    }
+
+    testImplementation('foundation.icon:blst-java:0.3.2') {
+        attributes { attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 11) }
+    }
     testImplementation platform('org.junit:junit-bom:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testImplementation 'org.hamcrest:hamcrest:3.0'
     testCompileOnly 'org.slf4j:slf4j-api:2.0.20'
     testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.20'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-
-java {
-    withJavadocJar()
-    withSourcesJar()
 }
 
 // Build with JDK 17+ but keep the published bytecode compatible with Java 8.
@@ -76,6 +91,18 @@ jacocoTestReport {
 
 jacocoTestCoverageVerification {
     dependsOn test
+
+    // blst-java needs Java 11+, so BLS key derivation cannot run on older JDKs.
+    // These classes are still held to 100% coverage by the Java 11+ runs.
+    if (testJavaVersion.isPresent() && testJavaVersion.get().toInteger() < 11) {
+        classDirectories.setFrom(sourceSets.main.output.classesDirs.collect { dir ->
+            fileTree(dir) {
+                exclude 'org/arkecosystem/crypto/identities/BlsPublicKey.class',
+                        'org/arkecosystem/crypto/identities/BlstKeyDerivation.class',
+                        'org/arkecosystem/crypto/transactions/builder/BlsPublicKeyRegistrationBuilder.class'
+            }
+        })
+    }
 
     violationRules {
         rule {

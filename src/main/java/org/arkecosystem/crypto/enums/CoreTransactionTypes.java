@@ -8,7 +8,8 @@ public enum CoreTransactionTypes {
     MULTI_SIGNATURE_REGISTRATION(4),
     IPFS(5),
     MULTI_PAYMENT(6),
-    DELEGATE_RESIGNATION(7);
+    DELEGATE_RESIGNATION(7),
+    BLS_PUBLIC_KEY_REGISTRATION(11);
 
     private final int value;
 

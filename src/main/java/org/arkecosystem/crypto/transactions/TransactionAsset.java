@@ -11,6 +11,7 @@ public class TransactionAsset {
     public MultiSignature multiSignature = new MultiSignature();
     public MultiPayment multiPayment = new MultiPayment();
     public String ipfs;
+    public BlsPublicKeyAsset blsPublicKeyAsset = new BlsPublicKeyAsset();
     public HashMap<String, Object> customAsset = new HashMap<>();
 
     public static class Signature {
@@ -38,5 +39,10 @@ public class TransactionAsset {
             this.amount = amount;
             this.recipientId = recipientId;
         }
+    }
+
+    public static class BlsPublicKeyAsset {
+        public String oldBlsPublicKey;
+        public String newBlsPublicKey;
     }
 }

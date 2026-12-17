@@ -1,12 +1,13 @@
 package org.arkecosystem.crypto.transactions;
 
 import com.google.gson.Gson;
-import com.google.gson.internal.LinkedTreeMap;
+import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Map;
 import org.arkecosystem.crypto.transactions.types.Transaction;
 
 public class FixtureLoader {
@@ -18,10 +19,10 @@ public class FixtureLoader {
                 Files.readAllBytes(Paths.get(resource.getPath())), StandardCharsets.UTF_8);
     }
 
-    public static LinkedTreeMap<String, Object> load(String path) {
+    public static Map<String, Object> load(String path) {
         try {
             return new Gson()
-                    .fromJson(readFile(path), new LinkedTreeMap<String, Object>().getClass());
+                    .fromJson(readFile(path), new TypeToken<Map<String, Object>>() {}.getType());
         } catch (IOException e) {
             e.printStackTrace();
             return null;

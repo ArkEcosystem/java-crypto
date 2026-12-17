@@ -1,0 +1,20 @@
+{
+    "data": {
+        "version": 2,
+        "network": 23,
+        "typeGroup": 1,
+        "type": 11,
+        "nonce": "1",
+        "senderPublicKey": "034151a3ec46b5670a682b0a63394f863587d1bc97483b1b6c70eb58e7f0aed192",
+        "fee": "500000000",
+        "amount": "0",
+        "asset": {
+            "blsPublicKey": {
+                "newBlsPublicKey": "87c4f4ed39e8246ac0c51ea780740a26afc60d5981d07b3aaa06d4fa4a787099f40dc7c3da327bcf03af63e08dba6ccc"
+            }
+        },
+        "signature": "c815e17bf4209cf900826d7a0f7f77ab35494721d908f80a8962aaaf2243e52dbbf1e18480f14b41e81475aa2d366e3dd58653a1e1eb55139f5662ba5de437b0",
+        "id": "ed56b673d664767d62b06766bba4ff4322993d7d8161fc2866e399b4e459c542"
+    },
+    "serialized": "ff0217010000000b000100000000000000034151a3ec46b5670a682b0a63394f863587d1bc97483b1b6c70eb58e7f0aed1920065cd1d00000000000087c4f4ed39e8246ac0c51ea780740a26afc60d5981d07b3aaa06d4fa4a787099f40dc7c3da327bcf03af63e08dba6cccc815e17bf4209cf900826d7a0f7f77ab35494721d908f80a8962aaaf2243e52dbbf1e18480f14b41e81475aa2d366e3dd58653a1e1eb55139f5662ba5de437b0"
+}

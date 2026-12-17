@@ -27,6 +27,17 @@ class IpfsBuilderTest {
     }
 
     @Test
+    void buildWithAmount() {
+        Transaction actual =
+                new IpfsBuilder()
+                        .ipfsAsset("QmR45FmbVVrixReBwJkhEKde2qwHYaQzGxu4ZoDeswuF9w")
+                        .amount(100)
+                        .transaction;
+
+        assertEquals(100, actual.amount);
+    }
+
+    @Test
     void buildSecondSignature() {
         Transaction actual =
                 new IpfsBuilder()

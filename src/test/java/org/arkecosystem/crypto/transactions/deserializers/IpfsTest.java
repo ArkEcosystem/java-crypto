@@ -2,7 +2,7 @@ package org.arkecosystem.crypto.transactions.deserializers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.google.gson.internal.LinkedTreeMap;
+import java.util.Map;
 import org.arkecosystem.crypto.enums.TransactionTypeGroup;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
@@ -12,10 +12,9 @@ import org.junit.jupiter.api.Test;
 class IpfsTest {
     @Test
     void passphrase() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/ipfs-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/ipfs-sign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -29,16 +28,15 @@ class IpfsTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset = ((LinkedTreeMap<String, Object>) data.get("asset"));
+        Map<String, Object> asset = ((Map<String, Object>) data.get("asset"));
         assertEquals((asset.get("ipfs")), actual.asset.ipfs);
     }
 
     @Test
     void secondPassphrase() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/ipfs-secondSign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/ipfs-secondSign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -53,7 +51,7 @@ class IpfsTest {
         assertEquals(data.get("id").toString(), actual.id);
 
         assertEquals(data.get("secondSignature").toString(), actual.secondSignature);
-        LinkedTreeMap<String, Object> asset = ((LinkedTreeMap<String, Object>) data.get("asset"));
+        Map<String, Object> asset = ((Map<String, Object>) data.get("asset"));
         assertEquals((asset.get("ipfs")), actual.asset.ipfs);
     }
 }

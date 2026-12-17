@@ -2,6 +2,7 @@ package org.arkecosystem.crypto.transactions;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -10,11 +11,9 @@ import java.util.Set;
 import org.arkecosystem.crypto.encoding.Hex;
 import org.arkecosystem.crypto.enums.CoreTransactionTypes;
 import org.arkecosystem.crypto.enums.TransactionTypeGroup;
+import org.arkecosystem.crypto.transactions.types.BlsPublicKeyRegistration;
 import org.arkecosystem.crypto.transactions.types.DelegateRegistration;
 import org.arkecosystem.crypto.transactions.types.DelegateResignation;
-import org.arkecosystem.crypto.transactions.types.HtlcClaim;
-import org.arkecosystem.crypto.transactions.types.HtlcLock;
-import org.arkecosystem.crypto.transactions.types.HtlcRefund;
 import org.arkecosystem.crypto.transactions.types.Ipfs;
 import org.arkecosystem.crypto.transactions.types.MultiPayment;
 import org.arkecosystem.crypto.transactions.types.MultiSignatureRegistration;
@@ -46,9 +45,9 @@ public class Deserializer {
         coreTransactionTypes.put(CoreTransactionTypes.MULTI_PAYMENT.getValue(), new MultiPayment());
         coreTransactionTypes.put(
                 CoreTransactionTypes.DELEGATE_RESIGNATION.getValue(), new DelegateResignation());
-        coreTransactionTypes.put(CoreTransactionTypes.HTLC_LOCK.getValue(), new HtlcLock());
-        coreTransactionTypes.put(CoreTransactionTypes.HTLC_CLAIM.getValue(), new HtlcClaim());
-        coreTransactionTypes.put(CoreTransactionTypes.HTLC_REFUND.getValue(), new HtlcRefund());
+        coreTransactionTypes.put(
+                CoreTransactionTypes.BLS_PUBLIC_KEY_REGISTRATION.getValue(),
+                new BlsPublicKeyRegistration());
 
         transactionGroups.put(TransactionTypeGroup.CORE.getValue(), coreTransactionTypes);
 
@@ -93,11 +92,12 @@ public class Deserializer {
     }
 
     private void deserializeVendorField() {
-        int vendorFieldLength = this.buffer.get();
+        // Unsigned, vendor fields can be up to 255 bytes
+        int vendorFieldLength = this.buffer.get() & 0xFF;
         if (vendorFieldLength > 0) {
             byte[] vendorField = new byte[vendorFieldLength];
             this.buffer.get(vendorField);
-            transaction.vendorField = new String(vendorField);
+            transaction.vendorField = new String(vendorField, StandardCharsets.UTF_8);
         }
     }
 
@@ -114,16 +114,15 @@ public class Deserializer {
     }
 
     private void deserializeEcdsa() {
-        if (buffer.remaining() != 0) {
-            int signatureLength = currentSignatureLength();
-            byte[] signatureBuffer = new byte[signatureLength];
-            this.buffer.get(signatureBuffer);
-            this.transaction.signature = Hex.encode(signatureBuffer);
-        }
+        // Only reached when detectSchnorr() is false, which needs at least one byte left
+        int signatureLength = currentSignatureLength();
+        byte[] signatureBuffer = new byte[signatureLength];
+        this.buffer.get(signatureBuffer);
+        this.transaction.signature = Hex.encode(signatureBuffer);
 
         if (buffer.remaining() != 0) {
-            int signatureLength = currentSignatureLength();
-            byte[] signatureBuffer = new byte[signatureLength];
+            signatureLength = currentSignatureLength();
+            signatureBuffer = new byte[signatureLength];
             this.buffer.get(signatureBuffer);
             this.transaction.secondSignature = Hex.encode(signatureBuffer);
         }

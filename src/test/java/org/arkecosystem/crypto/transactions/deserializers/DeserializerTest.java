@@ -2,11 +2,14 @@ package org.arkecosystem.crypto.transactions.deserializers;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import com.google.gson.internal.LinkedTreeMap;
 import java.nio.ByteBuffer;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.Map;
+import org.arkecosystem.crypto.encoding.Hex;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
+import org.arkecosystem.crypto.transactions.Serializer;
 import org.arkecosystem.crypto.transactions.types.Transaction;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -14,8 +17,7 @@ import org.junit.jupiter.api.Test;
 class DeserializerTest {
     @Test
     void checkNewTransactionType() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
 
         Deserializer deserializer = new Deserializer(fixture.get("serialized").toString());
         deserializer.setNewTransactionType(
@@ -51,8 +53,7 @@ class DeserializerTest {
 
     @Test
     void checkNewTransactionToCoreGroup() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/transfer-sign");
 
         Deserializer deserializer = new Deserializer(fixture.get("serialized").toString());
         deserializer.setNewTransactionType(
@@ -96,5 +97,47 @@ class DeserializerTest {
                             deserializer.deserialize();
                         });
         assertEquals("Duplicate participant in multi signature", thrown.getMessage());
+    }
+
+    @Test
+    void it_should_read_a_signature_second_signature_and_multi_signature() {
+        // Laid out like a multi signature registration with a second signature
+        byte[] signatures = new byte[64 + 64 + 65];
+        Arrays.fill(signatures, 0, 64, (byte) 1);
+        Arrays.fill(signatures, 64, 128, (byte) 2);
+
+        Transaction transaction =
+                new Deserializer(unsignedTransfer() + Hex.encode(signatures)).deserialize();
+
+        assertEquals(repeat("01", 64), transaction.signature);
+        assertEquals(repeat("02", 64), transaction.secondSignature);
+        assertEquals(1, transaction.signatures.size());
+    }
+
+    @Test
+    void it_should_throw_when_the_schnorr_signatures_do_not_fill_the_buffer() {
+        // 4160 is a multiple of 64 and 65, so two 64-byte signatures are read first,
+        // leaving 4032 bytes which cannot be split into 65-byte multi signatures
+        Deserializer deserializer =
+                new Deserializer(unsignedTransfer() + Hex.encode(new byte[4160]));
+
+        RuntimeException thrown = assertThrows(RuntimeException.class, deserializer::deserialize);
+        assertEquals("signature buffer not exhausted", thrown.getMessage());
+    }
+
+    private static String unsignedTransfer() {
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-schnorr/transfer-sign");
+        Transaction transaction =
+                new Deserializer(fixture.get("serialized").toString()).deserialize();
+
+        return Hex.encode(Serializer.serialize(transaction, true, true, true));
+    }
+
+    private static String repeat(String value, int times) {
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < times; i++) {
+            builder.append(value);
+        }
+        return builder.toString();
     }
 }

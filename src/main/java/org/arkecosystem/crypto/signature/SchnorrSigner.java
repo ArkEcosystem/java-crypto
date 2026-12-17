@@ -1,7 +1,7 @@
 package org.arkecosystem.crypto.signature;
 
 import org.arkecosystem.crypto.Schnorr;
-import org.bitcoinj.core.ECKey;
+import org.bitcoinj.crypto.ECKey;
 
 public class SchnorrSigner implements Signer {
     @Override

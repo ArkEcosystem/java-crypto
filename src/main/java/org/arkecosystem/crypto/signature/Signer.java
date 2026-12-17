@@ -1,6 +1,6 @@
 package org.arkecosystem.crypto.signature;
 
-import org.bitcoinj.core.ECKey;
+import org.bitcoinj.crypto.ECKey;
 
 public interface Signer {
 

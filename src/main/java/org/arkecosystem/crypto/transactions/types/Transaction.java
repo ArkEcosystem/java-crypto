@@ -16,8 +16,8 @@ import org.arkecosystem.crypto.signature.Signer;
 import org.arkecosystem.crypto.signature.Verifier;
 import org.arkecosystem.crypto.transactions.Serializer;
 import org.arkecosystem.crypto.transactions.TransactionAsset;
-import org.bitcoinj.core.ECKey;
-import org.bitcoinj.core.Sha256Hash;
+import org.bitcoinj.base.Sha256Hash;
+import org.bitcoinj.crypto.ECKey;
 
 public abstract class Transaction {
 

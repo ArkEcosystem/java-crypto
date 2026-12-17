@@ -6,7 +6,10 @@ import java.util.Date;
 import java.util.TimeZone;
 import org.arkecosystem.crypto.configuration.Network;
 
-public class Slot {
+public final class Slot {
+
+    private Slot() {}
+
     public static int time() {
         return (int) ((new Date().getTime() - epoch()) / 1000);
     }

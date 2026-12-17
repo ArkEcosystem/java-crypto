@@ -2,7 +2,7 @@ package org.arkecosystem.crypto.transactions.deserializers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import com.google.gson.internal.LinkedTreeMap;
+import java.util.Map;
 import org.arkecosystem.crypto.enums.TransactionTypeGroup;
 import org.arkecosystem.crypto.transactions.Deserializer;
 import org.arkecosystem.crypto.transactions.FixtureLoader;
@@ -13,10 +13,9 @@ class VoteTest {
 
     @Test
     void passphraseVote() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/vote-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/vote-sign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -30,16 +29,15 @@ class VoteTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> assetV2 = (LinkedTreeMap<String, Object>) data.get("asset");
+        Map<String, Object> assetV2 = (Map<String, Object>) data.get("asset");
         assertEquals((assetV2.get("votes")), actual.asset.votes);
     }
 
     @Test
     void passphraseUnvote() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/unvote-sign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/unvote-sign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -53,16 +51,15 @@ class VoteTest {
         assertEquals(data.get("signature").toString(), actual.signature);
         assertEquals(data.get("id").toString(), actual.id);
 
-        LinkedTreeMap<String, Object> asset = (LinkedTreeMap<String, Object>) data.get("asset");
+        Map<String, Object> asset = (Map<String, Object>) data.get("asset");
         assertEquals((asset.get("votes")), actual.asset.votes);
     }
 
     @Test
     void secondPassphraseVote() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/vote-secondSign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/vote-secondSign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -78,16 +75,15 @@ class VoteTest {
 
         assertEquals(data.get("secondSignature").toString(), actual.secondSignature);
 
-        LinkedTreeMap<String, Object> asset = (LinkedTreeMap<String, Object>) data.get("asset");
+        Map<String, Object> asset = (Map<String, Object>) data.get("asset");
         assertEquals((asset.get("votes")), actual.asset.votes);
     }
 
     @Test
     void secondPassphraseUnvote() {
-        LinkedTreeMap<String, Object> fixture =
-                FixtureLoader.load("transactions/v2-ecdsa/unvote-secondSign");
+        Map<String, Object> fixture = FixtureLoader.load("transactions/v2-ecdsa/unvote-secondSign");
 
-        LinkedTreeMap<String, Object> data = (LinkedTreeMap<String, Object>) fixture.get("data");
+        Map<String, Object> data = (Map<String, Object>) fixture.get("data");
 
         Transaction actual = new Deserializer(fixture.get("serialized").toString()).deserialize();
 
@@ -103,7 +99,7 @@ class VoteTest {
 
         assertEquals(data.get("secondSignature").toString(), actual.secondSignature);
 
-        LinkedTreeMap<String, Object> asset = (LinkedTreeMap<String, Object>) data.get("asset");
+        Map<String, Object> asset = (Map<String, Object>) data.get("asset");
         assertEquals((asset.get("votes")), actual.asset.votes);
     }
 }

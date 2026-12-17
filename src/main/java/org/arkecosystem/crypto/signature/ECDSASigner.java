@@ -1,7 +1,7 @@
 package org.arkecosystem.crypto.signature;
 
-import org.bitcoinj.core.ECKey;
-import org.bitcoinj.core.Sha256Hash;
+import org.bitcoinj.base.Sha256Hash;
+import org.bitcoinj.crypto.ECKey;
 
 public class ECDSASigner implements Signer {
     @Override

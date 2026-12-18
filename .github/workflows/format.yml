@@ -1,0 +1,42 @@
+name: Format
+
+on:
+    pull_request:
+        paths:
+            - "**.java"
+            - "build.gradle"
+            - ".github/workflows/format.yml"
+
+jobs:
+    spotless:
+        runs-on: ubuntu-latest
+
+        steps:
+            # GH_TOKEN so the style commit triggers the other workflows, which a GITHUB_TOKEN commit does not
+            -   uses: actions/checkout@v7
+                with:
+                    ref: ${{ github.head_ref }}
+                    token: ${{ secrets.GH_TOKEN }}
+
+            -   name: Use Java Version 21
+                uses: actions/setup-java@v6
+                with:
+                    distribution: 'temurin'
+                    java-version: 21
+
+            # Own key, as the format and test jobs resolve different dependencies
+            -   name: Cache dependencies
+                uses: actions/cache@v6
+                with:
+                    path: |
+                        ~/.gradle/caches
+                        ~/.gradle/wrapper
+                    key: format-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+                    restore-keys: format-gradle-
+
+            -   name: Format code
+                run: ./gradlew formatCode
+
+            -   uses: stefanzweifel/git-auto-commit-action@v7
+                with:
+                    commit_message: "style: resolve style guide violations"

@@ -9,43 +9,6 @@ on:
         types: [ ready_for_review, synchronize, opened ]
 
 jobs:
-    format:
-        runs-on: ubuntu-latest
-
-        steps:
-            -   name: Checkout code
-                uses: actions/checkout@v7
-                with:
-                    ref: ${{ github.head_ref }}
-
-            -   name: Merge Conflict finder
-                uses: olivernybroe/action-conflict-finder@v4.1
-
-            -   name: Use Java Version 21
-                uses: actions/setup-java@v6
-                with:
-                    distribution: 'temurin'
-                    java-version: 21
-
-            # A key per job: only the first job to finish saves a key, and the jobs resolve different dependencies
-            -   name: Cache dependencies
-                uses: actions/cache@v6
-                with:
-                    path: |
-                        ~/.gradle/caches
-                        ~/.gradle/wrapper
-                    key: format-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-                    restore-keys: format-gradle-
-
-            -   name: Format code
-                run: ./gradlew formatCode
-
-            -   name: Commit fixed code
-                uses: stefanzweifel/git-auto-commit-action@v7
-                with:
-                    commit_message: "style: resolve style guide violations"
-                    branch: ${{ github.head_ref }}
-
     unit:
         runs-on: ubuntu-latest
         strategy:
@@ -76,7 +39,7 @@ jobs:
                     distribution: 'temurin'
                     java-version: 21
 
-            # A key per job: only the first job to finish saves a key, and the jobs resolve different dependencies
+            # Own key, as the format and test jobs resolve different dependencies
             -   name: Cache dependencies
                 uses: actions/cache@v6
                 with:
